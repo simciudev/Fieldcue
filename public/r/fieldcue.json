@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fieldcue",
+  "title": "Fieldcue (everything)",
+  "description": "The theme and every Fieldcue component and block.",
+  "registryDependencies": [
+    "https://fieldcue.vercel.app/r/utils.json",
+    "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+    "https://fieldcue.vercel.app/r/field-message.json",
+    "https://fieldcue.vercel.app/r/animated-field.json",
+    "https://fieldcue.vercel.app/r/password-field.json",
+    "https://fieldcue.vercel.app/r/otp-field.json",
+    "https://fieldcue.vercel.app/r/checkbox.json",
+    "https://fieldcue.vercel.app/r/button-styles.json",
+    "https://fieldcue.vercel.app/r/state-button.json",
+    "https://fieldcue.vercel.app/r/auth-card.json",
+    "https://fieldcue.vercel.app/r/login-card.json",
+    "https://fieldcue.vercel.app/r/signup-card.json",
+    "https://fieldcue.vercel.app/r/magic-link-card.json",
+    "https://fieldcue.vercel.app/r/password-reset-card.json"
+  ],
+  "type": "registry:item"
+}

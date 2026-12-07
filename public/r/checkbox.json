@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "Native checkbox with a check that draws itself in.",
+  "registryDependencies": [
+    "https://fieldcue.vercel.app/r/utils.json",
+    "https://fieldcue.vercel.app/r/fieldcue-theme.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/checkbox.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype CheckboxProps = Omit<React.ComponentProps<\"input\">, \"type\" | \"className\"> & {\n  label: React.ReactNode;\n  invalid?: boolean;\n  className?: string;\n};\n\n/** A native checkbox with a label. The check draws itself in and erases faster on the way out. */\nexport function Checkbox({ label, invalid, className, ...props }: CheckboxProps) {\n  return (\n    <label\n      className={cn(\n        \"group inline-flex min-h-6 cursor-pointer items-center gap-2.5 text-sm text-foreground select-none [-webkit-tap-highlight-color:transparent]\",\n        className,\n      )}\n    >\n      <span className=\"relative grid size-[18px] shrink-0 place-items-center transition-[scale] duration-150 ease-fluid group-active:scale-90 motion-reduce:group-active:scale-100\">\n        <input\n          {...props}\n          type=\"checkbox\"\n          aria-invalid={invalid || undefined}\n          className={cn(\n            \"peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[5px] border border-field-border bg-field\",\n            \"transition-[background-color,border-color] duration-150\",\n            \"group-hover:not-checked:border-field-border-hover\",\n            \"checked:border-foreground checked:bg-foreground\",\n            \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n            \"disabled:cursor-default disabled:opacity-50\",\n            invalid && \"not-checked:border-destructive group-hover:not-checked:border-destructive\",\n          )}\n        />\n        <svg\n          viewBox=\"0 0 12 12\"\n          aria-hidden\n          className={cn(\n            \"pointer-events-none relative size-3 fill-none stroke-background stroke-2 [stroke-dasharray:1] [stroke-dashoffset:1] [stroke-linecap:round] [stroke-linejoin:round]\",\n            \"transition-[stroke-dashoffset] duration-100 ease-fluid peer-checked:[stroke-dashoffset:0] peer-checked:duration-200 motion-reduce:transition-none\",\n          )}\n        >\n          <path d=\"M2.5 6.5 5 9l4.5-5.5\" pathLength={1} />\n        </svg>\n      </span>\n      <span className=\"leading-[1.35]\">{label}</span>\n    </label>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

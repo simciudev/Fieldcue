@@ -1,0 +1,315 @@
+---
+import { ArrowDown, ArrowUpRight, SquareTerminal } from 'lucide-react';
+import { buttonClass } from '../components/ui/button-styles';
+import Layout from '../layouts/Layout.astro';
+import DemoFrame from '../components/DemoFrame.astro';
+import CodeBlock from '../components/site/CodeBlock.astro';
+import LoginDemo from '../components/demos/login-demo.tsx';
+import RegisterDemo from '../components/demos/register-demo.tsx';
+import ResetDemo from '../components/demos/reset-demo.tsx';
+import PasswordDemo from '../components/demos/password-demo.tsx';
+import OtpDemo from '../components/demos/otp-demo.tsx';
+import WaitlistDemo from '../components/demos/waitlist-demo.tsx';
+import MagicLinkDemo from '../components/demos/magic-link-demo.tsx';
+import HeroScene from '../components/site/HeroScene.tsx';
+import Footer from '../components/site/Footer.astro';
+import Logo from '../components/site/Logo.astro';
+import { SITE, registryItem } from '../site';
+import { AGENT_SETUP_PROMPT } from '../prompts';
+import '../styles/global.css';
+
+import themeCss from '../styles/fieldcue.css?raw';
+import utils from '../lib/utils.ts?raw';
+import fieldMessage from '../components/ui/field-message.tsx?raw';
+import animatedField from '../components/ui/animated-field.tsx?raw';
+import passwordField from '../components/ui/password-field.tsx?raw';
+import checkbox from '../components/ui/checkbox.tsx?raw';
+import otpField from '../components/ui/otp-field.tsx?raw';
+import stateButton from '../components/ui/state-button.tsx?raw';
+import buttonStyles from '../components/ui/button-styles.ts?raw';
+import authCard from '../components/blocks/auth-card.tsx?raw';
+import providerIcons from '../components/blocks/provider-icons.tsx?raw';
+import loginCard from '../components/blocks/login-card.tsx?raw';
+import signupCard from '../components/blocks/signup-card.tsx?raw';
+import loginDemo from '../components/demos/login-demo.tsx?raw';
+import registerDemo from '../components/demos/register-demo.tsx?raw';
+import resetDemo from '../components/demos/reset-demo.tsx?raw';
+import resetCard from '../components/blocks/password-reset-card.tsx?raw';
+import passwordDemo from '../components/demos/password-demo.tsx?raw';
+import otpDemo from '../components/demos/otp-demo.tsx?raw';
+import waitlistDemo from '../components/demos/waitlist-demo.tsx?raw';
+import magicLinkCard from '../components/blocks/magic-link-card.tsx?raw';
+import magicLinkDemo from '../components/demos/magic-link-demo.tsx?raw';
+
+const f = {
+	fieldMessage: { path: 'ui/field-message.tsx', code: fieldMessage },
+	animatedField: { path: 'ui/animated-field.tsx', code: animatedField },
+	passwordField: { path: 'ui/password-field.tsx', code: passwordField },
+	checkbox: { path: 'ui/checkbox.tsx', code: checkbox },
+	otpField: { path: 'ui/otp-field.tsx', code: otpField },
+	stateButton: { path: 'ui/state-button.tsx', code: stateButton },
+	buttonStyles: { path: 'ui/button-styles.ts', code: buttonStyles, lang: 'ts' },
+	authCard: { path: 'blocks/auth-card.tsx', code: authCard },
+	providerIcons: { path: 'blocks/provider-icons.tsx', code: providerIcons },
+};
+---
+
+<Layout title="Fieldcue: animated form components for React">
+	<div class="hero-bg" aria-hidden="true" data-hero-bg></div>
+	<div id="top" class="mx-auto w-full max-w-[60rem] px-4 sm:px-6">
+		<nav class="flex h-16 items-center justify-between" aria-label="Main">
+			<Logo />
+			<div class="-mr-3 flex items-center text-[14px]">
+				<a href="#components" class="rounded-full px-3 py-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground">Components</a>
+				<a href="#setup" class="rounded-full px-3 py-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground">Setup</a>
+				{SITE.github && <a href={SITE.github} class="rounded-full px-3 py-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground">GitHub</a>}
+			</div>
+		</nav>
+
+		<main>
+			<header class="grid items-center gap-16 pt-20 pb-24 sm:pt-28 sm:pb-32 lg:grid-cols-[minmax(0,1fr)_304px] lg:gap-20 lg:pt-24">
+				<div>
+				<h1
+					data-enter
+					class="max-w-[40rem] text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.05] font-medium tracking-[-0.035em] text-balance"
+				>
+					Animated form components for React
+				</h1>
+				<p data-enter style="--enter-delay: 70ms" class="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-muted-foreground text-pretty">
+					Sign-in, sign-up, magic links, password reset, codes and submit states. Each animation shows what just happened: a wrong value, a
+					request in progress, a step that worked. Copy the files into your project and change whatever you like.
+				</p>
+				<div data-enter style="--enter-delay: 140ms" class="mt-9 flex flex-wrap items-center gap-3">
+					<a href="#components" class={buttonClass({ size: "lg" })}>
+						Browse components
+						<ArrowDown className="size-4 transition-transform duration-200 ease-fluid group-hover:translate-y-0.5" strokeWidth={2} aria-hidden="true" />
+					</a>
+					<a href="#setup" class={buttonClass({ variant: "outline", size: "lg" })}>
+						<SquareTerminal className="size-4 text-muted-foreground" strokeWidth={1.75} aria-hidden="true" />
+						How to install
+					</a>
+					{
+						SITE.github && (
+							<a href={SITE.github} class={buttonClass({ variant: "secondary", size: "lg" })}>
+								View on GitHub
+								<ArrowUpRight className="size-4" strokeWidth={2} aria-hidden="true" />
+							</a>
+						)
+					}
+				</div>
+				<p data-enter style="--enter-delay: 200ms" class="mt-10 text-[13px] text-muted-foreground">
+					React 19, Tailwind CSS v4 and Motion. Free and open source.
+				</p>
+				</div>
+				<div data-enter style="--enter-delay: 260ms" class="hidden md:block">
+					<HeroScene client:load />
+				</div>
+			</header>
+
+			<section id="components" class="scroll-mt-8" aria-labelledby="components-title">
+				<h2 id="components-title" class="text-[22px] font-medium tracking-tight">Components</h2>
+				<p class="mt-2 max-w-[34rem] text-[15px] leading-relaxed text-muted-foreground text-pretty">
+					Try them here, then open Code to copy the files.
+				</p>
+
+				<div class="mt-12 flex flex-col gap-20">
+					<DemoFrame
+						id="sign-in"
+						registry={['login-card']}
+						name="Sign-in card"
+						description="Social buttons, email, password with show and hide, remember me and a forgot link. Wrong details shake the password field and say what to do next."
+						deps={['lucide-react', 'motion']}
+						files={[
+							{ path: 'blocks/login-card.tsx', code: loginCard },
+							f.authCard,
+							f.providerIcons,
+							f.animatedField,
+							f.passwordField,
+							f.checkbox,
+							f.stateButton,
+							f.buttonStyles,
+							f.fieldMessage,
+							{ path: 'demos/login-demo.tsx', code: loginDemo },
+						]}
+					>
+						<LoginDemo client:load />
+					</DemoFrame>
+
+					<DemoFrame
+						id="sign-up"
+						registry={['signup-card']}
+						name="Sign-up card"
+						description="Name, email, a password that checks its rules as you type and a terms checkbox. Server errors land on the right field. After sign-up the card turns into a check-your-inbox step."
+						deps={['lucide-react', 'motion']}
+						files={[
+							{ path: 'blocks/signup-card.tsx', code: signupCard },
+							f.authCard,
+							f.providerIcons,
+							f.animatedField,
+							f.passwordField,
+							f.checkbox,
+							f.stateButton,
+							f.buttonStyles,
+							f.fieldMessage,
+							{ path: 'demos/register-demo.tsx', code: registerDemo },
+						]}
+					>
+						<RegisterDemo client:load />
+					</DemoFrame>
+
+					<DemoFrame
+						id="magic-link"
+						registry={['magic-link-card']}
+						name="Magic link sign-in"
+						description="Email only, no password. The next step opens the right inbox for Gmail or Outlook, counts down before a resend, and offers the code from the same email for when the link opens on another device."
+						deps={['lucide-react', 'motion']}
+						files={[
+							{ path: 'blocks/magic-link-card.tsx', code: magicLinkCard },
+							f.authCard,
+							f.providerIcons,
+							f.animatedField,
+							f.otpField,
+							f.stateButton,
+							f.buttonStyles,
+							f.fieldMessage,
+							{ path: 'demos/magic-link-demo.tsx', code: magicLinkDemo },
+						]}
+					>
+						<MagicLinkDemo client:load />
+					</DemoFrame>
+
+					<DemoFrame
+						id="reset-password"
+						registry={['password-reset-card']}
+						name="Password reset"
+						description="Email, then a code from the inbox, then a new password with its rules and a confirm field. Each step slides into the same card, and you can go back to fix the email."
+						deps={['lucide-react', 'motion']}
+						files={[
+							{ path: 'blocks/password-reset-card.tsx', code: resetCard },
+							f.authCard,
+							f.animatedField,
+							f.otpField,
+							f.passwordField,
+							f.stateButton,
+							f.buttonStyles,
+							f.fieldMessage,
+							{ path: 'demos/reset-demo.tsx', code: resetDemo },
+						]}
+					>
+						<ResetDemo client:load />
+					</DemoFrame>
+
+					<DemoFrame
+						id="password"
+						registry={['password-field', 'state-button']}
+						name="Password with requirements"
+						description="Each rule checks itself off as you type. After a failed submit the missing ones turn red and go back to normal as they're met."
+						deps={['lucide-react', 'motion']}
+						files={[f.passwordField, f.fieldMessage, f.stateButton, f.buttonStyles, { path: 'demos/password-demo.tsx', code: passwordDemo }]}
+					>
+						<PasswordDemo client:load />
+					</DemoFrame>
+
+					<DemoFrame
+						id="verification-code"
+						registry={['otp-field']}
+						name="Verification code"
+						description="One real input under six cells, so paste and SMS autofill work. A wrong code shakes the cells, a right one confirms them from left to right."
+						deps={['react']}
+						files={[f.otpField, f.fieldMessage, { path: 'demos/otp-demo.tsx', code: otpDemo }]}
+					>
+						<OtpDemo client:load />
+					</DemoFrame>
+
+					<DemoFrame
+						id="waitlist"
+						registry={['animated-field', 'state-button']}
+						name="Waitlist field"
+						description="Validates after the first submit, gives a short shake when it fails, and the button shows loading and success."
+						deps={['lucide-react', 'motion']}
+						files={[f.animatedField, f.fieldMessage, f.stateButton, f.buttonStyles, { path: 'demos/waitlist-demo.tsx', code: waitlistDemo }]}
+					>
+						<WaitlistDemo client:load />
+					</DemoFrame>
+				</div>
+			</section>
+
+			<section id="setup" class="scroll-mt-8 pt-32" aria-labelledby="setup-title">
+				<h2 id="setup-title" class="text-[22px] font-medium tracking-tight">Setup</h2>
+				<p class="mt-2 max-w-[34rem] text-[15px] leading-relaxed text-muted-foreground text-pretty">
+					There's no package to install. The shadcn CLI copies the source for you, or you copy it by hand. Either way the
+					code is yours from the first line.
+				</p>
+
+				<div class="mt-12 grid gap-14">
+					<div id="setup-shadcn" class="grid scroll-mt-8 gap-4" data-reveal>
+						<div class="max-w-[34rem]">
+							<h3 class="text-[16px] font-medium">Install with the shadcn CLI</h3>
+							<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
+								Fieldcue is a shadcn registry. One command adds the theme tokens, the cn helper, the npm packages and the files
+								a component needs. Tokens you already have keep their values. Dark mode uses the{' '}
+								<span class="font-mono text-[13px] text-foreground">.dark</span> class, like shadcn/ui. Each component lists
+								its own command under Code; this one adds everything.
+							</p>
+						</div>
+						<CodeBlock code={`npx shadcn@latest add ${registryItem('fieldcue')}`} />
+						<p class="max-w-[34rem] text-[14px] leading-relaxed text-muted-foreground text-pretty">
+							To use short names like <span class="font-mono text-[13px] text-foreground">@fieldcue/login-card</span>, add the
+							registry to <span class="font-mono text-[13px] text-foreground">components.json</span> once:
+						</p>
+						<CodeBlock code={`npx shadcn@latest registry add @fieldcue=${registryItem('{name}')}`} />
+					</div>
+
+					<div id="setup-install" class="grid scroll-mt-8 gap-4" data-reveal>
+						<div class="max-w-[34rem]">
+							<h3 class="text-[16px] font-medium">Let your agent add and configure it</h3>
+							<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
+								Paste this into Claude Code, Cursor or any coding agent. It checks your project, asks which Fieldcue
+								component you want to add, configures the theme and dark mode, installs dependencies, and wires it in.
+							</p>
+						</div>
+						<CodeBlock code={AGENT_SETUP_PROMPT} lang="plaintext" title="Prompt" wrap tall />
+					</div>
+
+					<p class="max-w-[34rem] text-[14px] leading-relaxed text-muted-foreground text-pretty">
+						Prefer to copy by hand? Install <span class="font-mono text-[13px] text-foreground">motion lucide-react clsx tailwind-merge</span>, then follow the three steps below.
+					</p>
+
+					<div id="setup-theme" class="grid scroll-mt-8 gap-4" data-reveal>
+						<div class="max-w-[34rem]">
+							<h3 class="text-[16px] font-medium">Add the theme</h3>
+							<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
+								Colors, the card shadow, two easing curves and two small keyframes, all as Tailwind theme values. Import it
+								once, right after Tailwind. The names match shadcn/ui, so keep your colors and add only what's missing.
+							</p>
+						</div>
+						<CodeBlock code={themeCss} lang="css" title="styles/fieldcue.css" tall />
+					</div>
+
+					<div id="setup-cn" class="grid scroll-mt-8 gap-4" data-reveal>
+						<div class="max-w-[34rem]">
+							<h3 class="text-[16px] font-medium">Add the cn helper</h3>
+							<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
+								The same one shadcn/ui uses. Skip this if you have it.
+							</p>
+						</div>
+						<CodeBlock code={utils} lang="ts" title="lib/utils.ts" />
+					</div>
+
+					<div id="setup-copy" class="grid scroll-mt-8 gap-4" data-reveal>
+						<div class="max-w-[34rem]">
+							<h3 class="text-[16px] font-medium">Copy a component</h3>
+							<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
+								Open Code on a component and copy every file it lists into <span class="font-mono text-[13px] text-foreground">src/components</span>.
+								Each file is plain React with Tailwind classes. The demo file shows how to wire it to your API. Imports use the{' '}
+								<span class="font-mono text-[13px] text-foreground">@/</span> alias; change it if your project uses another one.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</div>
+</Layout>

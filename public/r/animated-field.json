@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-field",
+  "title": "Animated field",
+  "description": "Text or email input with a label, an animated error message and a shake on a failed submit.",
+  "registryDependencies": [
+    "https://fieldcue.vercel.app/r/utils.json",
+    "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+    "https://fieldcue.vercel.app/r/field-message.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/animated-field.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { FieldMessage, useShake } from \"@/components/ui/field-message\";\n\ntype AnimatedFieldProps = Omit<React.ComponentProps<\"input\">, \"className\"> & {\n  label: React.ReactNode;\n  /** Error text. Pass null to hide it. */\n  error?: string | null;\n  /** Change this (e.g. a submit counter) to shake the field when it has an error. */\n  shakeKey?: number;\n  className?: string;\n};\n\nexport function AnimatedField({ label, error, shakeKey = 0, className, id: idProp, ...props }: AnimatedFieldProps) {\n  const autoId = React.useId();\n  const id = idProp ?? autoId;\n  const messageId = `${id}-message`;\n  const invalid = Boolean(error);\n  const ref = useShake<HTMLInputElement>(shakeKey, invalid);\n\n  return (\n    <div className={cn(\"flex w-full flex-col\", className)}>\n      <label htmlFor={id} className=\"mb-2 text-[13px] text-muted-foreground\">\n        {label}\n      </label>\n      <input\n        {...props}\n        ref={ref}\n        id={id}\n        aria-invalid={invalid || undefined}\n        aria-describedby={invalid ? messageId : undefined}\n        className={cn(\n          \"h-10 w-full rounded-[10px] border border-field-border bg-field px-3 text-base text-foreground outline-none\",\n          \"inset-shadow-[0_1px_0_var(--field-highlight)] transition-[border-color,box-shadow] duration-150\",\n          \"placeholder:text-muted-foreground/75 pointer-fine:text-sm\",\n          \"hover:not-focus-visible:not-aria-[invalid=true]:border-field-border-hover\",\n          \"focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/22\",\n          \"aria-[invalid=true]:border-destructive aria-[invalid=true]:ring-3 aria-[invalid=true]:ring-destructive/12\",\n          \"aria-[invalid=true]:focus-visible:ring-destructive/24\",\n        )}\n      />\n      <FieldMessage id={messageId}>{error}</FieldMessage>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

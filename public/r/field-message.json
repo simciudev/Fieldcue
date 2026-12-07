@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-message",
+  "title": "Field message",
+  "description": "Error or hint line under a field that grows in and out, plus the useShake hook.",
+  "registryDependencies": [
+    "https://fieldcue.vercel.app/r/utils.json",
+    "https://fieldcue.vercel.app/r/fieldcue-theme.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/field-message.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n// Short, damped shake. Only on a failed submit, never on every keystroke.\nconst SHAKE: Keyframe[] = [\n  { transform: \"translateX(0)\" },\n  { transform: \"translateX(-4px)\" },\n  { transform: \"translateX(4px)\" },\n  { transform: \"translateX(-2px)\" },\n  { transform: \"translateX(1px)\" },\n  { transform: \"translateX(0)\" },\n];\n\n/** Shakes the element whenever `key` changes while `active` is true. Skipped with reduced motion. */\nexport function useShake<T extends HTMLElement>(key: number, active: boolean) {\n  const ref = React.useRef<T>(null);\n  React.useEffect(() => {\n    if (!key || !active) return;\n    const el = ref.current;\n    if (!el || window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    el.getAnimations().forEach((a) => a.cancel());\n    // WAAPI can't read CSS variables, so the curve is written out here.\n    el.animate(SHAKE, { duration: 280, easing: \"cubic-bezier(0.23, 1, 0.32, 1)\" });\n  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps\n  return ref;\n}\n\nconst tones = {\n  error: \"text-destructive-foreground\",\n  success: \"text-positive\",\n  muted: \"text-muted-foreground\",\n};\n\ntype FieldMessageProps = {\n  id?: string;\n  children?: React.ReactNode;\n  tone?: keyof typeof tones;\n  className?: string;\n};\n\n/**\n * A message under a field. The row opens to the text's height (grid 0fr -> 1fr, no measuring)\n * and the text fades in from the field's side. Closing is a little faster than opening.\n */\nexport function FieldMessage({ id, children, tone = \"error\", className }: FieldMessageProps) {\n  const show = children != null && children !== false && children !== \"\";\n  // Keep the last text and tone while the row closes, so it doesn't go blank first.\n  const last = React.useRef({ children, tone });\n  if (show) last.current = { children, tone };\n\n  return (\n    <div\n      className={cn(\n        \"grid transition-[grid-template-rows] ease-fluid motion-reduce:transition-none\",\n        show ? \"grid-rows-[1fr] duration-200\" : \"grid-rows-[0fr] duration-150\",\n        className,\n      )}\n    >\n      <div className=\"min-h-0 overflow-hidden\">\n        <p\n          id={id}\n          aria-live=\"polite\"\n          className={cn(\n            \"pt-2 text-[13px] leading-[1.35] transition-[opacity,translate] ease-fluid motion-reduce:translate-y-0\",\n            show ? \"translate-y-0 opacity-100 duration-200\" : \"-translate-y-1 opacity-0 duration-150\",\n            tones[last.current.tone],\n          )}\n        >\n          {last.current.children}\n        </p>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

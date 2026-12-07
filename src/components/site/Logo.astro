@@ -1,0 +1,21 @@
+---
+// Fieldcue mark: two form lines and a check cut into a lime squircle, running out to its edges. Same as public/logo-mark.svg.
+type Props = { class?: string };
+const { class: className } = Astro.props;
+const id = `fc-cut-${Math.random().toString(36).slice(2, 8)}`;
+const SQ = "M15.4 0H24.6C28.8 0 30.9 0 32.5 .6C35.8 1.6 38.4 4.2 39.4 7.5C40 9.1 40 11.2 40 15.4V24.6C40 28.8 40 30.9 39.4 32.5C38.4 35.8 35.8 38.4 32.5 39.4C30.9 40 28.8 40 24.6 40H15.4C11.2 40 9.1 40 7.5 39.4C4.2 38.4 1.6 35.8 .6 32.5C0 30.9 0 28.8 0 24.6V15.4C0 11.2 0 9.1 .6 7.5C1.6 4.2 4.2 1.6 7.5 .6C9.1 0 11.2 0 15.4 0Z";
+---
+
+<a href="/" class:list={["inline-flex items-center gap-2 rounded-md text-[15px] font-semibold tracking-[-0.02em]", className]}>
+	<svg class="size-[22px] shrink-0" viewBox="0 0 40 40" aria-hidden="true">
+		<defs>
+			<mask id={id}>
+				<path d={SQ} fill="#fff" />
+				<path d="M-1 11.5H24M-1 20H15" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" />
+				<path d="M14 30 20.5 35.5 41 15" fill="none" stroke="#000" stroke-width="3.4" stroke-linejoin="round" />
+			</mask>
+		</defs>
+		<path d={SQ} fill="var(--action)" mask={`url(#${id})`} />
+	</svg>
+	Fieldcue
+</a>

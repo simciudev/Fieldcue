@@ -1,0 +1,193 @@
+---
+import { SITE } from '../site';
+
+interface Props {
+	/** Page name, e.g. "Docs" becomes "Docs | Fieldcue". A title that already has the site name is kept as is. Empty: "Fieldcue: <tagline>". */
+	title?: string;
+	description?: string;
+	/** Path to a 1200x630 PNG in /public. */
+	image?: string;
+	imageAlt?: string;
+	/** Keep the page out of search results (demos, drafts). */
+	noindex?: boolean;
+}
+const {
+	title,
+	description = SITE.description,
+	image = '/og.png',
+	imageAlt = `${SITE.name}: form components that show what just happened. A sign-up form with a valid email and a password error.`,
+	noindex = false,
+} = Astro.props;
+
+const fullTitle = !title
+	? `${SITE.name}: ${SITE.tagline}`
+	: title.includes(SITE.name)
+		? title
+		: `${title} | ${SITE.name}`;
+// Social crawlers need absolute URLs. Set SITE.url before deploying.
+const origin = SITE.url || Astro.url.origin;
+const pageUrl = new URL(Astro.url.pathname, origin).href;
+const ogImage = new URL(image, origin).href;
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${origin}/#website`,
+			url: `${origin}/`,
+			name: SITE.name,
+			description: SITE.description,
+			inLanguage: 'en',
+		},
+		{
+			'@type': 'SoftwareSourceCode',
+			name: SITE.name,
+			description: SITE.description,
+			url: `${origin}/`,
+			programmingLanguage: ['TypeScript', 'React'],
+			license: 'https://opensource.org/licenses/MIT',
+			author: { '@type': 'Person', name: SITE.author.name, url: SITE.author.url },
+			...(SITE.github && { codeRepository: SITE.github }),
+		},
+	],
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content={SITE.author.name} />
+		<link rel="canonical" href={pageUrl} />
+		<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<link rel="sitemap" href="/sitemap.xml" />
+		<meta name="theme-color" content="#f8f8f7" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#131315" media="(prefers-color-scheme: dark)" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- Open Graph: Facebook, LinkedIn, Slack, Discord, iMessage -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={SITE.name} />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={pageUrl} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:secure_url" content={ogImage} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={imageAlt} />
+
+		<!-- X / Twitter -->
+		<meta name="twitter:card" content="summary_large_image" />
+		{SITE.twitter && <meta name="twitter:site" content={SITE.twitter} />}
+		{SITE.twitter && <meta name="twitter:creator" content={SITE.twitter} />}
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={imageAlt} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		<script is:inline>document.documentElement.classList.add('js');</script>
+	</head>
+	<body>
+		<slot />
+		<div id="sr-status" class="sr-only" aria-live="polite"></div>
+	</body>
+</html>
+
+<script>
+	import { smoothScroll } from '../scripts/smooth-scroll';
+
+	// Copy buttons: copy [data-copy-text] if set, else the visible [data-copy-source] inside the nearest [data-copy-root].
+	const timers = new WeakMap<HTMLElement, number>();
+	document.addEventListener('click', async (e) => {
+		const btn = (e.target as Element).closest<HTMLElement>('[data-copy]');
+		if (!btn) return;
+		let text = btn.dataset.copyText;
+		if (text === undefined) {
+			const root = btn.closest('[data-copy-root]');
+			const source = root?.querySelector<HTMLElement>('[data-copy-source]:not([hidden])');
+			if (!source) return;
+			text = (source.textContent ?? '').replace(/\r\n?/g, '\n').trimEnd() + '\n';
+		}
+		try {
+			await navigator.clipboard.writeText(text);
+		} catch {
+			return;
+		}
+		btn.setAttribute('data-copied', '');
+		const status = document.getElementById('sr-status');
+		if (status) status.textContent = 'Copied to clipboard';
+		clearTimeout(timers.get(btn));
+		timers.set(
+			btn,
+			window.setTimeout(() => {
+				btn.removeAttribute('data-copied');
+				if (status) status.textContent = '';
+			}, 1600),
+		);
+	});
+
+	// Reveal sections once, as they scroll into view.
+	const io = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				if (!entry.isIntersecting) return;
+				entry.target.setAttribute('data-visible', '');
+				io.unobserve(entry.target);
+			});
+		},
+		{ rootMargin: '0px 0px -12% 0px' },
+	);
+	document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+	// Smooth wheel scrolling, and the same glide for in-page links.
+	const scroller = smoothScroll();
+	document.addEventListener('click', (e) => {
+		const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+		if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+		const el = link.hash.length > 1 ? document.getElementById(decodeURIComponent(link.hash.slice(1))) : null;
+		if (!el) return;
+		e.preventDefault();
+		const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+		scroller.scrollTo(el.getBoundingClientRect().top + scrollY - margin);
+		history.pushState(null, '', link.hash);
+	});
+
+	// Hero dots follow the cursor (mouse and pen only).
+	const heroBg = document.querySelector<HTMLElement>('[data-hero-bg]');
+	if (heroBg && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+		let frame = 0;
+		let x = 0;
+		let y = 0;
+		document.addEventListener('pointermove', (e) => {
+			x = e.pageX;
+			y = e.pageY;
+			if (frame) return;
+			frame = requestAnimationFrame(() => {
+				frame = 0;
+				heroBg.style.setProperty('--mx', `${x}px`);
+				heroBg.style.setProperty('--my', `${y}px`);
+				heroBg.toggleAttribute('data-active', y < heroBg.offsetHeight);
+			});
+		});
+		document.documentElement.addEventListener('pointerleave', () => heroBg.removeAttribute('data-active'));
+	}
+
+	// Hero entrance, after the first paint.
+	requestAnimationFrame(() => {
+		requestAnimationFrame(() => document.body.setAttribute('data-entered', ''));
+	});
+</script>

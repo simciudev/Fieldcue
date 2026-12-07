@@ -1,0 +1,28 @@
+---
+import { Check, Copy } from "lucide-react";
+
+interface Props {
+  label?: string;
+  /** Visible text label next to the icon (renders as a pill button). */
+  caption?: string;
+  /** Copy this text instead of the nearest [data-copy-source]. */
+  text?: string;
+  class?: string;
+}
+const { label = "Copy code", caption, text, class: className } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={[caption ? "copy-pill" : "copy-btn", className]}
+  data-copy
+  data-copy-text={text}
+  aria-label={label}
+  title={text ? label : undefined}
+>
+  <span class="copy-icons" aria-hidden="true">
+    <Copy data-icon="copy" strokeWidth={1.75} />
+    <Check data-icon="check" strokeWidth={2} />
+  </span>
+  {caption && <span>{caption}</span>}
+</button>

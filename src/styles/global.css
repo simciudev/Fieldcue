@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "./fieldcue.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tokens used only by this site, not by the components. */
+:root {
+  --surface: #ffffff;
+  --pill: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #19191c;
+    --pill: #2c2c30;
+  }
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: color-mix(in oklch, var(--ring) 28%, transparent); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+}
+
+/* ---------- Site ---------- */
+
+/* Hero entrance. Hidden only with JS, so without it the text is just there. */
+.js [data-enter] {
+  opacity: 0;
+  translate: 0 8px;
+}
+.js [data-entered] [data-enter] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 500ms var(--ease-out),
+    translate 500ms var(--ease-out);
+  transition-delay: var(--enter-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-enter] { translate: none; }
+  .js [data-entered] [data-enter] { transition: opacity 300ms ease; transition-delay: 0ms; }
+}
+
+/* Hero background: a quiet dot grid that fades out at the edges.
+   Near the cursor the dots take the action color (JS sets --mx / --my). */
+.hero-bg {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: -1;
+  height: 820px;
+  pointer-events: none;
+  --fade: radial-gradient(ellipse 75% 70% at 50% 12%, black 35%, transparent 100%);
+}
+.hero-bg::before,
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  background-position: center top;
+  mask-image: var(--fade);
+}
+.hero-bg::before { --dot: color-mix(in oklch, var(--foreground) 13%, transparent); }
+.hero-bg::after {
+  --dot: color-mix(in oklch, var(--ring) 85%, transparent);
+  mask-image: radial-gradient(circle 170px at var(--mx, 50%) var(--my, -400px), black, transparent), var(--fade);
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.hero-bg[data-active]::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg::after { transition: none; }
+}
+
+/* Hero scene: the inputs never get real focus (the scene is inert), so the focus ring
+   is drawn from data-focus while the scene "types". */
+.hero-scene[data-focus="email"] input[name="email"],
+.hero-scene[data-focus="password"] div:has(> input[name="password"]) {
+  border-color: var(--ring);
+  box-shadow:
+    inset 0 1px 0 var(--field-highlight),
+    0 0 0 3px color-mix(in oklch, var(--ring) 22%, transparent);
+}
+
+/* Segmented tabs: Preview / Code, and file tabs. */
+.seg {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--muted);
+}
+.seg button {
+  height: 28px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.seg button[aria-selected="true"] {
+  background: var(--pill);
+  color: var(--foreground);
+}
+@media (hover: hover) and (pointer: fine) {
+  .seg button:hover:not([aria-selected="true"]) { color: var(--foreground); }
+}
+
+.file-tabs {
+  position: relative;
+  isolation: isolate;
+  scrollbar-width: none;
+}
+.file-tab {
+  height: 28px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.file-tab[aria-selected="true"] { background: var(--muted); color: var(--foreground); }
+@media (hover: hover) and (pointer: fine) {
+  .file-tab:hover:not([aria-selected="true"]) { color: var(--foreground); }
+}
+
+/* Sliding pill under the selected tab (JS sets --pill-x / --pill-w).
+   Without JS the selected tab keeps its own background. */
+.tab-pill { display: none; }
+.js .tab-pill {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  height: 100%;
+  width: var(--pill-w, 0px);
+  transform: translateX(var(--pill-x, 0px));
+  border-radius: 8px;
+  background: var(--muted);
+  transition:
+    transform 240ms var(--ease-out),
+    width 240ms var(--ease-out);
+}
+.js .seg .tab-pill {
+  top: 3px;
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: var(--pill);
+}
+.js .seg button[aria-selected="true"],
+.js .file-tab[aria-selected="true"] { background: transparent; }
+[data-instant] .tab-pill { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .tab-pill { transition: none; }
+}
+
+/* Sections fade up once when they scroll into view. */
+.js [data-reveal] {
+  opacity: 0;
+  translate: 0 16px;
+}
+.js [data-reveal][data-visible] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 600ms var(--ease-out),
+    translate 600ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { translate: none; }
+  .js [data-reveal][data-visible] { transition: opacity 300ms ease; }
+}
+
+/* Copy button: icon swaps to a check for a moment. */
+.copy-btn,
+.copy-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-out);
+}
+.copy-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.copy-pill {
+  height: 34px;
+  gap: 6px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  background: var(--muted);
+  font-size: 13px;
+}
+.copy-btn:active,
+.copy-pill:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) {
+  .copy-btn:hover { color: var(--foreground); background: var(--muted); }
+  .copy-pill:hover { color: var(--foreground); }
+}
+.copy-icons {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+.copy-pill .copy-icons {
+  width: 14px;
+  height: 14px;
+}
+.copy-icons svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transition:
+    opacity 150ms var(--ease-out),
+    scale 200ms var(--ease-out),
+    filter 150ms var(--ease-out);
+}
+[data-copy] [data-icon="check"] { opacity: 0; scale: 0.6; filter: blur(2px); }
+[data-copy][data-copied] [data-icon="copy"] { opacity: 0; scale: 0.6; filter: blur(2px); }
+[data-copy][data-copied] [data-icon="check"] { opacity: 1; scale: 1; filter: none; color: var(--positive); }
+@media (prefers-reduced-motion: reduce) {
+  .copy-icons svg { transition: opacity 150ms ease; scale: 1 !important; filter: none !important; }
+}
+
+/* Shiki: light colors inline, dark through --shiki-dark. */
+.code-scroll .astro-code {
+  margin: 0;
+  padding: 16px;
+  background-color: transparent !important;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+@media (prefers-color-scheme: dark) {
+  .code-scroll .astro-code,
+  .code-scroll .astro-code span {
+    color: var(--shiki-dark) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+  }
+}
+
+/* Footer links: muted, foreground on hover. */
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 4px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  transition: color 150ms ease;
+}
+.footer-link svg { transition: translate 150ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .footer-link:hover { color: var(--foreground); }
+  .footer-link:hover .link-arrow-diag { translate: 1px -1px; }
+  .footer-link:hover .link-arrow-up { translate: 0 -2px; }
+}
+.footer-link:focus-visible { color: var(--foreground); }
+@media (prefers-reduced-motion: reduce) {
+  .footer-link svg { transition: none; }
+}
+
+/* Footer wordmark, drawn with the same dots as the hero background. */
+.footer-mark {
+  margin-top: 8px;
+  margin-bottom: -0.2em;
+  font-size: clamp(4.5rem, 21vw, 13.5rem);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  text-align: center;
+  user-select: none;
+  color: transparent;
+  background-image: radial-gradient(circle closest-side, color-mix(in oklch, var(--foreground) 32%, transparent) 40%, transparent 55%);
+  background-size: max(3.5px, 0.028em) max(3.5px, 0.028em);
+  -webkit-background-clip: text;
+  background-clip: text;
+  mask-image: linear-gradient(to bottom, black 35%, transparent 95%);
+}

@@ -1,0 +1,128 @@
+/* Fieldcue theme for Tailwind CSS v4.
+   Import it once, right after Tailwind:  @import "tailwindcss";  @import "./fieldcue.css";
+   Names follow shadcn/ui. If you already use it, keep your colors and add only the tokens you're missing.
+   Dark mode follows the system. With a .dark class, move the dark block under .dark instead. */
+
+:root {
+  --background: #f8f8f7;
+  --foreground: #19191b;
+  --muted: #efefec;
+  --muted-foreground: #66666b;
+  --border: #e4e4e1;
+  --ring: oklch(0.68 0.19 132);
+  --destructive: oklch(0.58 0.21 27);
+  --destructive-foreground: oklch(0.5 0.19 27);
+  --positive: oklch(0.56 0.14 145);
+
+  --card: #ffffff;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 16px 40px -20px rgb(0 0 0 / 0.18);
+  --field: #ffffff;
+  --field-border: #dcdcd8;
+  --field-border-hover: #c9c9c4;
+  --field-highlight: #ffffff00;
+
+  --action: oklch(0.87 0.2 131);
+  --action-hover: oklch(0.9 0.19 131);
+  --action-edge: oklch(0.7 0.18 133);
+  --on-action: oklch(0.27 0.07 138);
+  --danger: oklch(0.6 0.21 27);
+  --danger-hover: oklch(0.64 0.21 27);
+  --danger-edge: oklch(0.45 0.17 27);
+  --on-danger: #ffffff;
+
+  --soft: #f3f3f1;
+  --soft-hover: #ededea;
+  /* Buttons: light on top, a darker lip at the bottom, a faint 4px halo and a two-step drop shadow. */
+  --button-shine: rgb(255 255 255 / 0.4);
+  --button-lip: rgb(0 0 0 / 0.1);
+  --button-halo: rgb(35 35 35 / 0.03);
+  --button-drop: 0 2px 3px rgb(23 33 58 / 0.13), 0 5px 10px rgb(23 33 58 / 0.07);
+  --button-pressed-shade: rgb(0 0 0 / 0.14);
+  --button-pressed-drop: 0 1px 2px rgb(23 33 58 / 0.07);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #131315;
+    --foreground: #ececea;
+    --muted: #1d1d20;
+    --muted-foreground: #8e8e93;
+    --border: #ffffff14;
+    --ring: oklch(0.8 0.18 131);
+    --destructive: oklch(0.66 0.2 25);
+    --destructive-foreground: oklch(0.74 0.16 25);
+    --positive: oklch(0.76 0.15 145);
+
+    --card: #1b1b1e;
+    --card-shadow: inset 0 1px 0 #ffffff0a;
+    --field: #161618;
+    --field-border: #ffffff14;
+    --field-border-hover: #ffffff26;
+    --field-highlight: #ffffff08;
+
+    --action: oklch(0.86 0.2 131);
+    --action-hover: oklch(0.89 0.19 131);
+    --action-edge: oklch(0.6 0.16 134);
+    --on-action: oklch(0.24 0.07 138);
+    --danger: oklch(0.62 0.21 26);
+    --danger-hover: oklch(0.66 0.21 26);
+    --danger-edge: oklch(0.44 0.16 26);
+    --on-danger: #ffffff;
+
+    --soft: #232326;
+    --soft-hover: #29292d;
+    --button-shine: rgb(255 255 255 / 0.16);
+    --button-lip: rgb(0 0 0 / 0.3);
+    --button-halo: rgb(255 255 255 / 0.03);
+    --button-drop: 0 2px 3px rgb(0 0 0 / 0.45), 0 5px 10px rgb(0 0 0 / 0.3);
+    --button-pressed-shade: rgb(0 0 0 / 0.4);
+    --button-pressed-drop: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-positive: var(--positive);
+  --color-card: var(--card);
+  --color-field: var(--field);
+  --color-field-border: var(--field-border);
+  --color-field-border-hover: var(--field-border-hover);
+  --color-field-highlight: var(--field-highlight);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-edge: var(--action-edge);
+  --color-on-action: var(--on-action);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-edge: var(--danger-edge);
+  --color-on-danger: var(--on-danger);
+  --shadow-card: var(--card-shadow);
+  --color-soft: var(--soft);
+  --color-soft-hover: var(--soft-hover);
+  --shadow-button: inset 0 2px 1px var(--button-shine), inset 0 -3px 1px var(--button-lip), 0 0 0 4px var(--button-halo), var(--button-drop);
+  --shadow-button-pressed: inset 0 1px 3px var(--button-pressed-shade), inset 0 -1px 0 var(--button-shine), 0 0 0 4px var(--button-halo), var(--button-pressed-drop);
+}
+
+@theme {
+  --ease-fluid: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-caret-blink: caret-blink 1s steps(1, end) infinite;
+  --animate-digit-in: digit-in 160ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  @keyframes caret-blink {
+    50% { opacity: 0; }
+  }
+  @keyframes digit-in {
+    from { opacity: 0; transform: translateY(6px) scale(0.9); }
+  }
+}

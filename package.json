@@ -1,0 +1,45 @@
+{
+  "name": "fieldcue",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "description": "Animated form components for React and Tailwind CSS v4. Copy them into your project.",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "tailwindcss",
+    "forms",
+    "animation",
+    "motion",
+    "shadcn",
+    "components"
+  ],
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build-registry.ts && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "registry": "node scripts/build-registry.ts"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.4.14",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "shadcn": "^4.24.1"
+  }
+}

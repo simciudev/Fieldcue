@@ -1,0 +1,195 @@
+---
+import { Code } from "astro:components";
+import CopyButton from "./site/CopyButton.astro";
+import { registryItem } from "../site";
+
+export type DemoFile = { path: string; code: string; lang?: string };
+
+interface Props {
+  id: string;
+  name: string;
+  description: string;
+  /** npm packages the component needs. */
+  deps: string[];
+  files: DemoFile[];
+  /** shadcn registry items that install this component (see registry.json). */
+  registry: string[];
+}
+const { id, name, description, deps, files, registry } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-8" data-demo data-reveal>
+  <div class="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    <div class="max-w-[36rem]">
+      <h3 class="text-[16px] font-medium text-balance">{name}</h3>
+      <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">{description}</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <CopyButton label="Copy shadcn URL" caption="shadcn URL" text={registry.map(registryItem).join(" ")} />
+      <div class="seg" role="tablist" aria-label={`${name}: view`} data-views>
+        <span class="tab-pill" aria-hidden="true"></span>
+        <button type="button" role="tab" id={`${id}-tab-preview`} aria-controls={`${id}-preview`} aria-selected="true" data-tab="preview">
+          Preview
+        </button>
+        <button type="button" role="tab" id={`${id}-tab-code`} aria-controls={`${id}-code`} aria-selected="false" tabindex="-1" data-tab="code">
+          Code
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-border" data-panels>
+    <div
+      id={`${id}-preview`}
+      role="tabpanel"
+      aria-labelledby={`${id}-tab-preview`}
+      data-panel="preview"
+      class="flex min-h-[380px] justify-center bg-muted/60 px-4 py-12"
+    >
+      <slot />
+    </div>
+
+    <div id={`${id}-code`} role="tabpanel" aria-labelledby={`${id}-tab-code`} data-panel="code" hidden class="bg-surface" data-copy-root>
+      <div class="flex items-center gap-2 border-b border-border py-1.5 pr-1.5 pl-2">
+        <div class="file-tabs flex min-w-0 flex-1 gap-1 overflow-x-auto" role="tablist" aria-label={`${name}: files`} data-files>
+          <span class="tab-pill" aria-hidden="true"></span>
+          {
+            files.map((f, i) => (
+              <button
+                type="button"
+                role="tab"
+                class="file-tab"
+                aria-selected={i === 0 ? "true" : "false"}
+                tabindex={i === 0 ? undefined : "-1"}
+                data-file-tab={i}
+              >
+                {f.path}
+              </button>
+            ))
+          }
+        </div>
+        <CopyButton label="Copy this file" />
+      </div>
+      {
+        files.map((f, i) => (
+          <div class="code-scroll max-h-[520px] overflow-auto" data-file={i} data-copy-source hidden={i !== 0}>
+            <Code code={f.code.trimEnd()} lang={(f.lang ?? "tsx") as any} themes={{ light: "github-light", dark: "github-dark" }} defaultColor="light" />
+          </div>
+        ))
+      }
+      <div class="flex items-center gap-2 border-t border-border py-1.5 pr-1.5 pl-4" data-copy-root>
+        <code
+          class="min-w-0 flex-1 overflow-x-auto font-mono text-[12px] whitespace-nowrap text-muted-foreground [scrollbar-width:none]"
+          data-copy-source
+        >npx shadcn@latest add {registry.map((r) => <span class="text-foreground"> {registryItem(r)}</span>)}</code>
+        <CopyButton label="Copy install command" />
+      </div>
+      <p class="border-t border-border px-4 py-3 text-[13px] text-muted-foreground">
+        Copying by hand? It needs <span class="font-mono text-[12px] text-foreground">{deps.join(" ")}</span> and the tokens from{" "}
+        <a href="#setup" class="text-foreground underline decoration-border underline-offset-4">setup</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
+  const EASE_PANEL = "cubic-bezier(0.32, 0.72, 0, 1)";
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // The pill sits under the selected tab. Keyboard and layout changes move it instantly.
+  function placePill(list: HTMLElement, tab: HTMLElement, instant: boolean) {
+    const pill = list.querySelector<HTMLElement>(":scope > .tab-pill");
+    if (!pill || !tab.offsetWidth) return;
+    if (instant) list.setAttribute("data-instant", "");
+    pill.style.setProperty("--pill-x", `${tab.offsetLeft}px`);
+    pill.style.setProperty("--pill-w", `${tab.offsetWidth}px`);
+    if (instant) requestAnimationFrame(() => requestAnimationFrame(() => list.removeAttribute("data-instant")));
+  }
+
+  function selectedTab(list: HTMLElement) {
+    return list.querySelector<HTMLElement>(':scope > [role=tab][aria-selected="true"]');
+  }
+
+  // Show one child and hide the rest. The frame glides to the new height,
+  // the new content fades in with a small lift. Interruptible: it starts from wherever it is.
+  function swap(frame: HTMLElement, show: () => void, incoming: HTMLElement, animate: boolean) {
+    if (!animate || reduceMotion()) {
+      show();
+      if (animate) incoming.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease" });
+      return;
+    }
+    const from = frame.getBoundingClientRect().height;
+    frame.getAnimations().forEach((a) => a.cancel());
+    show();
+    const to = frame.getBoundingClientRect().height;
+    if (Math.abs(from - to) > 1) {
+      frame.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 300, easing: EASE_PANEL });
+    }
+    incoming.animate(
+      [
+        { opacity: 0, transform: "translateY(6px)", filter: "blur(3px)" },
+        { opacity: 1, transform: "none", filter: "none" },
+      ],
+      { duration: 240, easing: EASE_OUT },
+    );
+  }
+
+  function wireTabs(list: HTMLElement, onSelect: (tab: HTMLElement, viaKeyboard: boolean) => void) {
+    const tabs = Array.from(list.querySelectorAll<HTMLElement>(":scope > [role=tab]"));
+    const select = (tab: HTMLElement, viaKeyboard: boolean) => {
+      if (tab.getAttribute("aria-selected") === "true") return;
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        if (on) t.removeAttribute("tabindex");
+        else t.setAttribute("tabindex", "-1");
+      });
+      if (viaKeyboard) tab.focus();
+      placePill(list, tab, viaKeyboard);
+      onSelect(tab, viaKeyboard);
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", (e) => select(tab, e.detail === 0));
+      tab.addEventListener("keydown", (e) => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        select(tabs[(i + step + tabs.length) % tabs.length], true);
+      });
+    });
+  }
+
+  const lists: HTMLElement[] = [];
+
+  document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => {
+    const frame = root.querySelector<HTMLElement>("[data-panels]")!;
+    const views = root.querySelector<HTMLElement>("[data-views]")!;
+    const files = root.querySelector<HTMLElement>("[data-files]")!;
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-panel]"));
+    const fileViews = Array.from(root.querySelectorAll<HTMLElement>("[data-file]"));
+    lists.push(views, files);
+
+    wireTabs(views, (tab, viaKeyboard) => {
+      const incoming = panels.find((p) => p.dataset.panel === tab.dataset.tab)!;
+      swap(frame, () => panels.forEach((p) => (p.hidden = p !== incoming)), incoming, !viaKeyboard);
+      // File tabs were hidden until now, so their pill has nothing to measure before this.
+      const file = selectedTab(files);
+      if (tab.dataset.tab === "code" && file) placePill(files, file, true);
+    });
+
+    wireTabs(files, (tab, viaKeyboard) => {
+      const incoming = fileViews.find((f) => f.dataset.file === tab.dataset.fileTab)!;
+      swap(frame, () => fileViews.forEach((f) => (f.hidden = f !== incoming)), incoming, !viaKeyboard);
+    });
+  });
+
+  const placeAll = () =>
+    lists.forEach((list) => {
+      const tab = selectedTab(list);
+      if (tab) placePill(list, tab, true);
+    });
+  placeAll();
+  document.fonts?.ready.then(placeAll);
+  window.addEventListener("resize", placeAll);
+</script>

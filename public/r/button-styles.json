@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-styles",
+  "title": "Button styles",
+  "description": "buttonClass() for tactile buttons and links styled as buttons.",
+  "registryDependencies": [
+    "https://fieldcue.vercel.app/r/utils.json",
+    "https://fieldcue.vercel.app/r/fieldcue-theme.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/button-styles.ts",
+      "content": "import { cn } from \"@/lib/utils\";\n\n/*\n * Tactile buttons: light along the top edge, a darker lip along the bottom, a faint 4px halo\n * and a two-step shadow underneath. Pressing sinks the button: the shade moves inside and it\n * scales to 0.97. Shared by every button in Fieldcue; use it on <button> or <a>.\n */\n\nexport type ButtonVariant = \"primary\" | \"secondary\" | \"outline\" | \"destructive\";\nexport type ButtonSize = \"md\" | \"lg\";\n\nconst variants: Record<ButtonVariant, string> = {\n  primary: \"border-action-edge bg-action text-on-action focus-visible:outline-ring\",\n  secondary: \"border-field-border-hover bg-soft text-foreground/85 focus-visible:outline-ring\",\n  // No fill and no depth: just the border, for a quiet second action.\n  outline: \"border-field-border-hover bg-background text-foreground shadow-none focus-visible:outline-ring\",\n  destructive: \"border-danger-edge bg-danger text-on-danger focus-visible:outline-danger\",\n};\n\nconst hovers: Record<ButtonVariant, string> = {\n  primary: \"hover:bg-action-hover\",\n  secondary: \"hover:bg-soft-hover hover:text-foreground\",\n  outline: \"hover:border-muted-foreground/40 hover:bg-soft\",\n  destructive: \"hover:bg-danger-hover\",\n};\n\nconst sizes: Record<ButtonSize, string> = {\n  md: \"h-10 rounded-[10px] px-4 text-sm\",\n  lg: \"h-12 gap-3 rounded-xl px-[18px] text-sm tracking-[-0.01em]\",\n};\n\ntype ButtonClassOptions = {\n  variant?: ButtonVariant;\n  size?: ButtonSize;\n  /** False while the button is busy: no hover or press feedback. */\n  interactive?: boolean;\n  className?: string;\n};\n\nexport function buttonClass({ variant = \"primary\", size = \"md\", interactive = true, className }: ButtonClassOptions = {}) {\n  return cn(\n    \"group relative inline-flex items-center justify-center gap-2 border font-medium whitespace-nowrap shadow-button select-none\",\n    \"transition-[background-color,border-color,color,box-shadow,scale] duration-150 ease-fluid [-webkit-tap-highlight-color:transparent]\",\n    \"focus-visible:outline-2 focus-visible:outline-offset-4\",\n    \"disabled:pointer-events-none disabled:opacity-50\",\n    variants[variant],\n    sizes[size],\n    interactive\n      ? cn(\n          \"cursor-pointer active:scale-[0.97] motion-reduce:active:scale-100\",\n          hovers[variant],\n          variant !== \"outline\" && \"active:shadow-button-pressed\",\n        )\n      : \"cursor-default\",\n    className,\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

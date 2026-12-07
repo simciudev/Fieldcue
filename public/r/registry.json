@@ -1,0 +1,412 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "fieldcue",
+  "homepage": "https://fieldcue.vercel.app",
+  "items": [
+    {
+      "name": "fieldcue-theme",
+      "type": "registry:theme",
+      "title": "Fieldcue theme",
+      "description": "Colors, button and card shadows, easing curves and keyframes the components use. Token names follow shadcn/ui.",
+      "cssVars": {
+        "theme": {
+          "shadow-card": "var(--card-shadow)",
+          "shadow-button": "inset 0 2px 1px var(--button-shine), inset 0 -3px 1px var(--button-lip), 0 0 0 4px var(--button-halo), var(--button-drop)",
+          "shadow-button-pressed": "inset 0 1px 3px var(--button-pressed-shade), inset 0 -1px 0 var(--button-shine), 0 0 0 4px var(--button-halo), var(--button-pressed-drop)",
+          "ease-fluid": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "animate-caret-blink": "caret-blink 1s steps(1, end) infinite",
+          "animate-digit-in": "digit-in 160ms cubic-bezier(0.23, 1, 0.32, 1)"
+        },
+        "light": {
+          "background": "#f8f8f7",
+          "foreground": "#19191b",
+          "muted": "#efefec",
+          "muted-foreground": "#66666b",
+          "border": "#e4e4e1",
+          "ring": "oklch(0.68 0.19 132)",
+          "destructive": "oklch(0.58 0.21 27)",
+          "destructive-foreground": "oklch(0.5 0.19 27)",
+          "positive": "oklch(0.56 0.14 145)",
+          "card": "#ffffff",
+          "field": "#ffffff",
+          "field-border": "#dcdcd8",
+          "field-border-hover": "#c9c9c4",
+          "field-highlight": "#ffffff00",
+          "action": "oklch(0.87 0.2 131)",
+          "action-hover": "oklch(0.9 0.19 131)",
+          "action-edge": "oklch(0.7 0.18 133)",
+          "on-action": "oklch(0.27 0.07 138)",
+          "danger": "oklch(0.6 0.21 27)",
+          "danger-hover": "oklch(0.64 0.21 27)",
+          "danger-edge": "oklch(0.45 0.17 27)",
+          "on-danger": "#ffffff",
+          "soft": "#f3f3f1",
+          "soft-hover": "#ededea"
+        },
+        "dark": {
+          "background": "#131315",
+          "foreground": "#ececea",
+          "muted": "#1d1d20",
+          "muted-foreground": "#8e8e93",
+          "border": "#ffffff14",
+          "ring": "oklch(0.8 0.18 131)",
+          "destructive": "oklch(0.66 0.2 25)",
+          "destructive-foreground": "oklch(0.74 0.16 25)",
+          "positive": "oklch(0.76 0.15 145)",
+          "card": "#1b1b1e",
+          "field": "#161618",
+          "field-border": "#ffffff14",
+          "field-border-hover": "#ffffff26",
+          "field-highlight": "#ffffff08",
+          "action": "oklch(0.86 0.2 131)",
+          "action-hover": "oklch(0.89 0.19 131)",
+          "action-edge": "oklch(0.6 0.16 134)",
+          "on-action": "oklch(0.24 0.07 138)",
+          "danger": "oklch(0.62 0.21 26)",
+          "danger-hover": "oklch(0.66 0.21 26)",
+          "danger-edge": "oklch(0.44 0.16 26)",
+          "on-danger": "#ffffff",
+          "soft": "#232326",
+          "soft-hover": "#29292d"
+        }
+      },
+      "css": {
+        "@keyframes caret-blink": {
+          "50%": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes digit-in": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(6px) scale(0.9)"
+          }
+        },
+        "@layer base": {
+          ":root": {
+            "--card-shadow": "0 1px 2px rgb(0 0 0 / 0.04), 0 16px 40px -20px rgb(0 0 0 / 0.18)",
+            "--button-shine": "rgb(255 255 255 / 0.4)",
+            "--button-lip": "rgb(0 0 0 / 0.1)",
+            "--button-halo": "rgb(35 35 35 / 0.03)",
+            "--button-drop": "0 2px 3px rgb(23 33 58 / 0.13), 0 5px 10px rgb(23 33 58 / 0.07)",
+            "--button-pressed-shade": "rgb(0 0 0 / 0.14)",
+            "--button-pressed-drop": "0 1px 2px rgb(23 33 58 / 0.07)"
+          },
+          ".dark": {
+            "--card-shadow": "inset 0 1px 0 #ffffff0a",
+            "--button-shine": "rgb(255 255 255 / 0.16)",
+            "--button-lip": "rgb(0 0 0 / 0.3)",
+            "--button-halo": "rgb(255 255 255 / 0.03)",
+            "--button-drop": "0 2px 3px rgb(0 0 0 / 0.45), 0 5px 10px rgb(0 0 0 / 0.3)",
+            "--button-pressed-shade": "rgb(0 0 0 / 0.4)",
+            "--button-pressed-drop": "0 1px 2px rgb(0 0 0 / 0.4)"
+          }
+        }
+      },
+      "docs": "Fieldcue: https://fieldcue.vercel.app. Dark mode uses the .dark class. Callbacks resolve to null on success or to a message the user should read."
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn helper",
+      "description": "The shadcn/ui cn() helper: clsx + tailwind-merge.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "field-message",
+      "type": "registry:ui",
+      "title": "Field message",
+      "description": "Error or hint line under a field that grows in and out, plus the useShake hook.",
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field-message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-field",
+      "type": "registry:ui",
+      "title": "Animated field",
+      "description": "Text or email input with a label, an animated error message and a shake on a failed submit.",
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/field-message.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/animated-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password field",
+      "description": "Password input with show and hide and a live list of requirements.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/field-message.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/password-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "Verification code",
+      "description": "One-time code cells over a single real input: paste, autofill and checking, error and success states.",
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/field-message.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Native checkbox with a check that draws itself in.",
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-styles",
+      "type": "registry:ui",
+      "title": "Button styles",
+      "description": "buttonClass() for tactile buttons and links styled as buttons.",
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "state-button",
+      "type": "registry:ui",
+      "title": "State button",
+      "description": "Submit button with idle, loading and success states that blocks clicks while busy.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/button-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/state-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "auth-card",
+      "type": "registry:block",
+      "title": "Auth card",
+      "description": "Card shell shared by the auth blocks: height transition between steps, social buttons, divider, links, provider icons.",
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/button-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/auth-card.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/auth-card.tsx"
+        },
+        {
+          "path": "src/components/blocks/provider-icons.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/provider-icons.tsx"
+        }
+      ],
+      "categories": [
+        "authentication"
+      ]
+    },
+    {
+      "name": "login-card",
+      "type": "registry:block",
+      "title": "Sign-in card",
+      "description": "Social buttons, email, password with show and hide, remember me and a forgot link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/auth-card.json",
+        "https://fieldcue.vercel.app/r/animated-field.json",
+        "https://fieldcue.vercel.app/r/password-field.json",
+        "https://fieldcue.vercel.app/r/checkbox.json",
+        "https://fieldcue.vercel.app/r/state-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/login-card.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/login-card.tsx"
+        }
+      ],
+      "categories": [
+        "authentication",
+        "login"
+      ]
+    },
+    {
+      "name": "signup-card",
+      "type": "registry:block",
+      "title": "Sign-up card",
+      "description": "Name, email, password rules, terms, server errors on the right field and a check-your-inbox step.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/auth-card.json",
+        "https://fieldcue.vercel.app/r/animated-field.json",
+        "https://fieldcue.vercel.app/r/password-field.json",
+        "https://fieldcue.vercel.app/r/checkbox.json",
+        "https://fieldcue.vercel.app/r/field-message.json",
+        "https://fieldcue.vercel.app/r/state-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/signup-card.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/signup-card.tsx"
+        }
+      ],
+      "categories": [
+        "authentication",
+        "signup"
+      ]
+    },
+    {
+      "name": "magic-link-card",
+      "type": "registry:block",
+      "title": "Magic link sign-in",
+      "description": "Email only, an inbox shortcut, a resend countdown and an optional code fallback.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/auth-card.json",
+        "https://fieldcue.vercel.app/r/animated-field.json",
+        "https://fieldcue.vercel.app/r/otp-field.json",
+        "https://fieldcue.vercel.app/r/state-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/magic-link-card.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/magic-link-card.tsx"
+        }
+      ],
+      "categories": [
+        "authentication",
+        "login"
+      ]
+    },
+    {
+      "name": "password-reset-card",
+      "type": "registry:block",
+      "title": "Password reset",
+      "description": "Email, then a code, then a new password, then done, in one card that glides between steps.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/auth-card.json",
+        "https://fieldcue.vercel.app/r/animated-field.json",
+        "https://fieldcue.vercel.app/r/otp-field.json",
+        "https://fieldcue.vercel.app/r/password-field.json",
+        "https://fieldcue.vercel.app/r/state-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/password-reset-card.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/password-reset-card.tsx"
+        }
+      ],
+      "categories": [
+        "authentication"
+      ]
+    },
+    {
+      "name": "fieldcue",
+      "type": "registry:item",
+      "title": "Fieldcue (everything)",
+      "description": "The theme and every Fieldcue component and block.",
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/field-message.json",
+        "https://fieldcue.vercel.app/r/animated-field.json",
+        "https://fieldcue.vercel.app/r/password-field.json",
+        "https://fieldcue.vercel.app/r/otp-field.json",
+        "https://fieldcue.vercel.app/r/checkbox.json",
+        "https://fieldcue.vercel.app/r/button-styles.json",
+        "https://fieldcue.vercel.app/r/state-button.json",
+        "https://fieldcue.vercel.app/r/auth-card.json",
+        "https://fieldcue.vercel.app/r/login-card.json",
+        "https://fieldcue.vercel.app/r/signup-card.json",
+        "https://fieldcue.vercel.app/r/magic-link-card.json",
+        "https://fieldcue.vercel.app/r/password-reset-card.json"
+      ]
+    }
+  ]
+}

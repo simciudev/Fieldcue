@@ -1,0 +1,21 @@
+name: Component idea
+description: Suggest a new component or a new state for an existing one
+labels: [component]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What should the user understand?
+      description: Fieldcue adds motion only where it explains a state change. Describe the moment (an error, a request in progress, a step that worked).
+    validations:
+      required: true
+  - type: textarea
+    id: states
+    attributes:
+      label: States
+      placeholder: idle, saving, saved, failed
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links or screenshots of products that do this well.

@@ -1,0 +1,33 @@
+---
+import { Code } from "astro:components";
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  code: string;
+  lang?: string;
+  /** File name shown above the code. */
+  title?: string;
+  /** Limit the height and scroll inside. */
+  tall?: boolean;
+  /** Wrap long lines instead of scrolling sideways. */
+  wrap?: boolean;
+}
+const { code, lang = "bash", title, tall = false, wrap = false } = Astro.props;
+---
+
+<div class="overflow-hidden rounded-xl border border-border bg-surface" data-copy-root>
+  {
+    title ? (
+      <div class="flex items-center justify-between gap-3 border-b border-border py-1 pr-1 pl-4">
+        <span class="truncate font-mono text-[12px] text-muted-foreground">{title}</span>
+        <CopyButton />
+      </div>
+    ) : null
+  }
+  <div class="relative">
+    <div class:list={["code-scroll overflow-auto", tall && "max-h-[420px]", !title && "mr-11", wrap && "[&_pre]:whitespace-pre-wrap"]} data-copy-source>
+      <Code code={code.trimEnd()} lang={lang as any} themes={{ light: "github-light", dark: "github-dark" }} defaultColor="light" />
+    </div>
+    {title ? null : <span class="absolute top-1/2 right-2 -translate-y-1/2"><CopyButton /></span>}
+  </div>
+</div>
