@@ -1,0 +1,13 @@
+---
+import { buttonClass } from "../ui/button-styles";
+---
+
+<div class="flex flex-wrap items-center gap-3">
+	<button type="button" class={buttonClass({ variant: "secondary" })} data-copy data-copy-from="agent-prompt">
+		<slot />
+		Copy agent.md
+	</button>
+	<button type="button" class={buttonClass({ variant: "outline" })} aria-haspopup="dialog" data-open-dialog="agent-dialog">
+		View full prompt
+	</button>
+</div>

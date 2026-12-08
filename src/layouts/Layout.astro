@@ -112,12 +112,13 @@ const jsonLd = {
 <script>
 	import { smoothScroll } from '../scripts/smooth-scroll';
 
-	// Copy buttons: copy [data-copy-text] if set, else the visible [data-copy-source] inside the nearest [data-copy-root].
+	// Copy buttons: copy [data-copy-text] or the element named by [data-copy-from] if set, else the visible [data-copy-source] inside the nearest [data-copy-root].
 	const timers = new WeakMap<HTMLElement, number>();
 	document.addEventListener('click', async (e) => {
 		const btn = (e.target as Element).closest<HTMLElement>('[data-copy]');
 		if (!btn) return;
 		let text = btn.dataset.copyText;
+		if (btn.dataset.copyFrom) text = document.getElementById(btn.dataset.copyFrom)?.textContent ?? undefined;
 		if (text === undefined) {
 			const root = btn.closest('[data-copy-root]');
 			const source = root?.querySelector<HTMLElement>('[data-copy-source]:not([hidden])');
@@ -142,6 +143,14 @@ const jsonLd = {
 		);
 	});
 
+	// Dialogs: open from [data-open-dialog], close on a backdrop click (Esc is native).
+	document.addEventListener('click', (e) => {
+		const target = e.target as Element;
+		const opener = target.closest<HTMLElement>('[data-open-dialog]');
+		if (opener) (document.getElementById(opener.dataset.openDialog!) as HTMLDialogElement | null)?.showModal();
+		else if (target instanceof HTMLDialogElement) target.close();
+	});
+
 	// Reveal sections once, as they scroll into view.
 	const io = new IntersectionObserver(
 		(entries) => {
@@ -163,6 +172,9 @@ const jsonLd = {
 		const el = link.hash.length > 1 ? document.getElementById(decodeURIComponent(link.hash.slice(1))) : null;
 		if (!el) return;
 		e.preventDefault();
+		// A target inside a closed disclosure has no position until it opens.
+		const details = el.closest('details');
+		if (details) details.open = true;
 		const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
 		scroller.scrollTo(el.getBoundingClientRect().top + scrollY - margin);
 		history.pushState(null, '', link.hash);

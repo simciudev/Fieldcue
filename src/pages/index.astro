@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, ArrowUpRight, SquareTerminal } from "lucide-react";
+import { ArrowDown, ChevronDown } from "lucide-react";
 import { buttonClass } from "../components/ui/button-styles";
 import Layout from "../layouts/Layout.astro";
 import DemoFrame from "../components/DemoFrame.astro";
@@ -15,7 +15,10 @@ import HeroScene from "../components/site/HeroScene.tsx";
 import Footer from "../components/site/Footer.astro";
 import Logo from "../components/site/Logo.astro";
 import { SITE, registryItem } from "../site";
-import { AGENT_SETUP_PROMPT } from "../prompts";
+import GitHubStars from "../components/site/GitHubStars.astro";
+import CopyIcons from "../components/site/CopyIcons.astro";
+import AgentPromptActions from "../components/site/AgentPromptActions.astro";
+import AgentPromptDialog from "../components/site/AgentPromptDialog.astro";
 import "../styles/global.css";
 
 import themeCss from "../styles/fieldcue.css?raw";
@@ -90,6 +93,11 @@ const f = {
 		<main>
 			<header class="grid items-center gap-16 pt-20 pb-24 sm:pt-28 sm:pb-32 lg:grid-cols-[minmax(0,1fr)_304px] lg:gap-20 lg:pt-24">
 				<div>
+					{SITE.github && (
+						<div data-enter class="mb-6">
+							<GitHubStars />
+						</div>
+					)}
 					<h1
 						data-enter
 						class="max-w-[40rem] text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.05] font-medium tracking-[-0.035em] text-balance"
@@ -120,36 +128,18 @@ const f = {
 								aria-hidden="true"
 							/>
 						</a>
-						<a
-							href="#setup"
+						<button
+							type="button"
 							class={buttonClass({
 								variant: "outline",
 								size: "lg",
 							})}
+							data-copy
+							data-copy-from="agent-prompt"
 						>
-							<SquareTerminal
-								className="size-4 text-muted-foreground"
-								strokeWidth={1.75}
-								aria-hidden="true"
-							/>
-							How to install
-						</a>
-						{SITE.github && (
-							<a
-								href={SITE.github}
-								class={buttonClass({
-									variant: "secondary",
-									size: "lg",
-								})}
-							>
-								View on GitHub
-								<ArrowUpRight
-									className="size-4"
-									strokeWidth={2}
-									aria-hidden="true"
-								/>
-							</a>
-						)}
+							<CopyIcons />
+							Copy agent.md
+						</button>
 					</div>
 				</div>
 				<div
@@ -412,99 +402,105 @@ const f = {
 								and wires it in.
 							</p>
 						</div>
-						<CodeBlock
-							code={AGENT_SETUP_PROMPT}
-							lang="plaintext"
-							title="Prompt"
-							wrap
-							tall
-						/>
+						<AgentPromptActions>
+							<CopyIcons />
+						</AgentPromptActions>
 					</div>
 
-					<p class="max-w-[34rem] text-[14px] leading-relaxed text-muted-foreground text-pretty">
-						Prefer to copy by hand? Install{" "}
-						<span class="font-mono text-[13px] text-foreground">
-							motion lucide-react clsx tailwind-merge
-						</span>
-						, then follow the three steps below.
-					</p>
+					<details class="manual border-y border-border">
+						<summary>
+							Prefer to add it manually?
+							<ChevronDown
+								className="size-4 text-muted-foreground"
+								strokeWidth={1.75}
+								aria-hidden="true"
+							/>
+						</summary>
+						<div class="grid gap-12 pt-4 pb-10">
+							<div class="grid gap-4">
+								<p class="max-w-[34rem] text-[14px] leading-relaxed text-muted-foreground text-pretty">
+									Install the packages, then follow the three
+									steps below.
+								</p>
+								<CodeBlock code="npm install motion lucide-react clsx tailwind-merge" />
+							</div>
 
-					<div
-						id="setup-theme"
-						class="grid scroll-mt-8 gap-4"
-						data-reveal
-					>
-						<div class="max-w-[34rem]">
-							<h3 class="text-[16px] font-medium">
-								Add the theme
-							</h3>
-							<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
-								Colors, the card shadow, two easing curves and
-								two small keyframes, all as Tailwind theme
-								values. Import it once, right after Tailwind.
-								The names match shadcn/ui, so keep your colors
-								and add only what's missing.
-							</p>
+							<div
+								id="setup-theme"
+								class="grid scroll-mt-8 gap-4"
+							>
+								<div class="max-w-[34rem]">
+									<h3 class="text-[16px] font-medium">
+										Add the theme
+									</h3>
+									<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
+										Colors, the card shadow, two easing curves and
+										two small keyframes, all as Tailwind theme
+										values. Import it once, right after Tailwind.
+										The names match shadcn/ui, so keep your colors
+										and add only what's missing.
+									</p>
+								</div>
+								<CodeBlock
+									code={themeCss}
+									lang="css"
+									title="styles/fieldcue.css"
+									tall
+								/>
+							</div>
+
+							<div
+								id="setup-cn"
+								class="grid scroll-mt-8 gap-4"
+							>
+								<div class="max-w-[34rem]">
+									<h3 class="text-[16px] font-medium">
+										Add the cn helper
+									</h3>
+									<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
+										The same one shadcn/ui uses. Skip this if you
+										have it.
+									</p>
+								</div>
+								<CodeBlock
+									code={utils}
+									lang="ts"
+									title="lib/utils.ts"
+								/>
+							</div>
+
+							<div
+								id="setup-copy"
+								class="grid scroll-mt-8 gap-4"
+							>
+								<div class="max-w-[34rem]">
+									<h3 class="text-[16px] font-medium">
+										Copy a component
+									</h3>
+									<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
+										Open Code on a component and copy every file it
+										lists into{" "}
+										<span class="font-mono text-[13px] text-foreground">
+											src/components
+										</span>
+										. Each file is plain React with Tailwind
+										classes. The demo file shows how to wire it to
+										your API. Imports use the{" "}
+										<span class="font-mono text-[13px] text-foreground">
+											@/
+										</span>{" "}
+										alias; change it if your project uses another
+										one.
+									</p>
+								</div>
+							</div>
 						</div>
-						<CodeBlock
-							code={themeCss}
-							lang="css"
-							title="styles/fieldcue.css"
-							tall
-						/>
-					</div>
-
-					<div
-						id="setup-cn"
-						class="grid scroll-mt-8 gap-4"
-						data-reveal
-					>
-						<div class="max-w-[34rem]">
-							<h3 class="text-[16px] font-medium">
-								Add the cn helper
-							</h3>
-							<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
-								The same one shadcn/ui uses. Skip this if you
-								have it.
-							</p>
-						</div>
-						<CodeBlock
-							code={utils}
-							lang="ts"
-							title="lib/utils.ts"
-						/>
-					</div>
-
-					<div
-						id="setup-copy"
-						class="grid scroll-mt-8 gap-4"
-						data-reveal
-					>
-						<div class="max-w-[34rem]">
-							<h3 class="text-[16px] font-medium">
-								Copy a component
-							</h3>
-							<p class="mt-1 text-[14px] leading-relaxed text-muted-foreground text-pretty">
-								Open Code on a component and copy every file it
-								lists into{" "}
-								<span class="font-mono text-[13px] text-foreground">
-									src/components
-								</span>
-								. Each file is plain React with Tailwind
-								classes. The demo file shows how to wire it to
-								your API. Imports use the{" "}
-								<span class="font-mono text-[13px] text-foreground">
-									@/
-								</span>{" "}
-								alias; change it if your project uses another
-								one.
-							</p>
-						</div>
-					</div>
+					</details>
 				</div>
 			</section>
 		</main>
 
 		<Footer />
 	</div>
+	<AgentPromptDialog />
 </Layout>

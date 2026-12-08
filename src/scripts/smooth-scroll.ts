@@ -62,7 +62,7 @@ export function smoothScroll() {
   };
 
   const onWheel = (e: WheelEvent) => {
-    if (e.ctrlKey || e.defaultPrevented || reduced() || document.querySelector('[role="dialog"]')) return;
+    if (e.ctrlKey || e.defaultPrevented || reduced() || document.querySelector('[role="dialog"], dialog[open]')) return;
     const dy = toPx(e);
     if (Math.abs(dy) < MIN_DELTA) return;
     // While the page is gliding, a code panel sliding under the cursor must not catch the wheel.

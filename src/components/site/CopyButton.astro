@@ -1,5 +1,5 @@
 ---
-import { Check, Copy } from "lucide-react";
+import CopyIcons from "./CopyIcons.astro";
 
 interface Props {
   label?: string;
@@ -20,9 +20,6 @@ const { label = "Copy code", caption, text, class: className } = Astro.props;
   aria-label={label}
   title={text ? label : undefined}
 >
-  <span class="copy-icons" aria-hidden="true">
-    <Copy data-icon="copy" strokeWidth={1.75} />
-    <Check data-icon="check" strokeWidth={2} />
-  </span>
+  <CopyIcons />
   {caption && <span>{caption}</span>}
 </button>

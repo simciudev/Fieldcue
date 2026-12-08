@@ -1,0 +1,39 @@
+---
+import { GitHubIcon } from "../blocks/provider-icons";
+import { SITE } from "../../site";
+
+const repo = new URL(SITE.github).pathname.replace(/^\/|\/$/g, "");
+const api = `https://api.github.com/repos/${repo}`;
+
+// Count at build time, so it's there without JS; the script below refreshes it.
+let stars: number | undefined;
+try {
+	const res = await fetch(api, { signal: AbortSignal.timeout(3000) });
+	if (res.ok) stars = (await res.json()).stargazers_count;
+} catch {}
+const format = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+---
+
+<a href={SITE.github} class="stars" target="_blank" rel="noreferrer" data-stars={api}>
+	<GitHubIcon width={14} height={14} />
+	Star on GitHub
+	<span class="stars-count" hidden={stars === undefined}>
+		<span data-stars-count>{stars === undefined ? "" : format.format(stars)}</span>
+		<span class="sr-only">stars</span>
+	</span>
+</a>
+
+<script>
+	const link = document.querySelector<HTMLElement>("[data-stars]");
+	if (link) {
+		fetch(link.dataset.stars!)
+			.then((res) => (res.ok ? res.json() : Promise.reject()))
+			.then(({ stargazers_count }) => {
+				const count = link.querySelector<HTMLElement>("[data-stars-count]")!;
+				count.textContent = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(stargazers_count);
+				count.parentElement!.hidden = false;
+			})
+			// Rate limited or offline: keep what the build had.
+			.catch(() => {});
+	}
+</script>

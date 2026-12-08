@@ -1,8 +1,8 @@
 ---
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
-import CodeBlock from './CodeBlock.astro';
+import AgentPromptActions from './AgentPromptActions.astro';
+import CopyIcons from './CopyIcons.astro';
 import { SITE } from '../../site';
-import { AGENT_SETUP_PROMPT } from '../../prompts';
 
 const year = new Date().getFullYear();
 
@@ -51,7 +51,11 @@ import Logo from './Logo.astro';
 				dependencies, and dark mode, and wires it into your project.
 			</p>
 		</div>
-		<CodeBlock code={AGENT_SETUP_PROMPT} lang="plaintext" title="Prompt" wrap tall />
+		<div class="lg:justify-self-end">
+			<AgentPromptActions>
+				<CopyIcons />
+			</AgentPromptActions>
+		</div>
 	</div>
 
 	<div class="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border py-14 sm:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
