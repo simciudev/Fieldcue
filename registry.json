@@ -41,6 +41,18 @@
           "danger-hover": "oklch(0.64 0.21 27)",
           "danger-edge": "oklch(0.45 0.17 27)",
           "on-danger": "#ffffff",
+          "success": "oklch(0.53 0.12 162)",
+          "success-hover": "oklch(0.57 0.12 162)",
+          "success-edge": "oklch(0.41 0.09 162)",
+          "on-success": "#ffffff",
+          "warning": "oklch(0.82 0.16 78)",
+          "warning-hover": "oklch(0.85 0.15 80)",
+          "warning-edge": "oklch(0.65 0.14 70)",
+          "on-warning": "oklch(0.28 0.06 65)",
+          "info": "oklch(0.55 0.17 255)",
+          "info-hover": "oklch(0.59 0.17 255)",
+          "info-edge": "oklch(0.43 0.14 257)",
+          "on-info": "#ffffff",
           "soft": "#f3f3f1",
           "soft-hover": "#ededea"
         },
@@ -67,6 +79,18 @@
           "danger-hover": "oklch(0.66 0.21 26)",
           "danger-edge": "oklch(0.44 0.16 26)",
           "on-danger": "#ffffff",
+          "success": "oklch(0.53 0.12 162)",
+          "success-hover": "oklch(0.57 0.12 162)",
+          "success-edge": "oklch(0.4 0.09 162)",
+          "on-success": "#ffffff",
+          "warning": "oklch(0.8 0.155 78)",
+          "warning-hover": "oklch(0.83 0.15 80)",
+          "warning-edge": "oklch(0.58 0.12 70)",
+          "on-warning": "oklch(0.28 0.06 65)",
+          "info": "oklch(0.55 0.17 255)",
+          "info-hover": "oklch(0.59 0.17 255)",
+          "info-edge": "oklch(0.43 0.14 257)",
+          "on-info": "#ffffff",
           "soft": "#232326",
           "soft-hover": "#29292d"
         }
@@ -220,6 +244,26 @@
       "files": [
         {
           "path": "src/components/ui/button-styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "One button component: nine variants, four sizes, loading and disabled states.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://fieldcue.vercel.app/r/utils.json",
+        "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+        "https://fieldcue.vercel.app/r/button-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -400,6 +444,7 @@
         "https://fieldcue.vercel.app/r/otp-field.json",
         "https://fieldcue.vercel.app/r/checkbox.json",
         "https://fieldcue.vercel.app/r/button-styles.json",
+        "https://fieldcue.vercel.app/r/button.json",
         "https://fieldcue.vercel.app/r/state-button.json",
         "https://fieldcue.vercel.app/r/auth-card.json",
         "https://fieldcue.vercel.app/r/login-card.json",

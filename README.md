@@ -32,6 +32,7 @@ Plain React components styled with Tailwind CSS v4 classes, animated with [Motio
 | Verification code (OTP) | Done |
 | Waitlist field (validation, shake, submit states) | Done |
 | Button with idle, loading and success states | Done |
+| Button with all variants and sizes | Done |
 | Checkbox with a drawn check | Done |
 | Character counter for textarea | Planned |
 | Multi-step form with progress | Planned |
@@ -55,7 +56,7 @@ Every component is published as a [shadcn registry](https://ui.shadcn.com/docs/r
 npx shadcn@latest add https://fieldcue.vercel.app/r/login-card.json
 ```
 
-The docs site is at [fieldcue.vercel.app](https://fieldcue.vercel.app). Item names: `login-card`, `signup-card`, `magic-link-card`, `password-reset-card`, `password-field`, `otp-field`, `animated-field`, `field-message`, `state-button`, `button-styles`, `checkbox`, `fieldcue-theme`.
+The docs site is at [fieldcue.vercel.app](https://fieldcue.vercel.app). Item names: `login-card`, `signup-card`, `magic-link-card`, `password-reset-card`, `password-field`, `otp-field`, `animated-field`, `field-message`, `state-button`, `button`, `button-styles`, `checkbox`, `fieldcue-theme`.
 
 ### By hand
 

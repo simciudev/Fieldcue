@@ -21,6 +21,7 @@ Ask which Fieldcue item(s) I want to add, where in the app to use/wire them, and
   - password-field (${registryItem("password-field")}) — Password field with live requirements
   - otp-field (${registryItem("otp-field")}) — Verification code (OTP) input
   - state-button (${registryItem("state-button")}) — Submit button with idle/loading/success states
+  - button (${registryItem("button")}) — Button with all variants, sizes and loading
   - button-styles (${registryItem("button-styles")}) — buttonClass() tactile button helper
   - checkbox (${registryItem("checkbox")}) — Checkbox with drawn check
   - field-message (${registryItem("field-message")}) — Animated error/hint message + useShake

@@ -15,7 +15,7 @@ If the project has (or can get) a `components.json`, install with the shadcn CLI
 
 ```sh
 npx shadcn@latest add <site>/r/login-card.json      # or signup-card, magic-link-card, password-reset-card,
-                                                    # password-field, otp-field, animated-field, state-button, checkbox
+                                                    # password-field, otp-field, animated-field, state-button, button, checkbox
 npx shadcn@latest add <site>/r/fieldcue.json        # everything
 ```
 
@@ -29,7 +29,7 @@ With `npx shadcn@latest registry add @fieldcue=<site>/r/{name}.json` you can use
    @import "tailwindcss";
    @import "./fieldcue.css";
    ```
-   Token names follow shadcn/ui. If the project already defines `--background`, `--foreground`, `--border`, `--ring` etc., keep its values and add only the missing tokens (`--field*`, `--action*`, `--danger*`, `--soft*`, `--button-*`, `--positive`, `--card-shadow`, the `@theme` block with `--ease-fluid`, `--ease-drawer`, `caret-blink`, `digit-in`).
+   Token names follow shadcn/ui. If the project already defines `--background`, `--foreground`, `--border`, `--ring` etc., keep its values and add only the missing tokens (`--field*`, `--action*`, `--danger*`, `--success*`, `--warning*`, `--info*`, `--soft*`, `--button-*`, `--positive`, `--card-shadow`, the `@theme` block with `--ease-fluid`, `--ease-drawer`, `caret-blink`, `digit-in`).
    Dark mode follows `prefers-color-scheme`. If the project toggles a `.dark` class, move the dark block under `.dark`.
 3. Copy `lib/utils.ts` (the shadcn `cn` helper) unless it already exists.
 
@@ -47,6 +47,7 @@ Copy every file listed into `src/components/` keeping the folder (`ui/`, `blocks
 | Verification code (OTP) | `ui/otp-field.tsx` | `ui/field-message.tsx` |
 | Text/email field with error + shake | `ui/animated-field.tsx` | `ui/field-message.tsx` |
 | Submit button with idle / loading / success | `ui/state-button.tsx` | `ui/button-styles.ts` |
+| Button with variants (primary, secondary, outline, ghost, link, success, warning, info, destructive), sizes and loading | `ui/button.tsx` | `ui/button-styles.ts` |
 | Plain tactile button or link styled as one | `ui/button-styles.ts` (`buttonClass()`) | — |
 | Checkbox with a drawn check | `ui/checkbox.tsx` | — |
 

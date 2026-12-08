@@ -141,6 +141,15 @@ const items: Item[] = [
     files: ["ui/button-styles.ts"],
   },
   {
+    name: "button",
+    title: "Button",
+    description: "One button component: nine variants, four sizes, loading and disabled states.",
+    type: "registry:ui",
+    files: ["ui/button.tsx"],
+    dependencies: ["lucide-react"],
+    uses: ["button-styles"],
+  },
+  {
     name: "state-button",
     title: "State button",
     description: "Submit button with idle, loading and success states that blocks clicks while busy.",

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "One button component: nine variants, four sizes, loading and disabled states.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://fieldcue.vercel.app/r/utils.json",
+    "https://fieldcue.vercel.app/r/fieldcue-theme.json",
+    "https://fieldcue.vercel.app/r/button-styles.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/button.tsx",
+      "content": "import * as React from \"react\";\nimport { LoaderCircle } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\nimport { buttonClass, type ButtonSize, type ButtonVariant } from \"@/components/ui/button-styles\";\n\nexport type { ButtonSize, ButtonVariant };\n\nexport type ButtonProps = React.ComponentProps<\"button\"> & {\n  variant?: ButtonVariant;\n  size?: ButtonSize;\n  /** Shows a spinner over the label and blocks clicks. The width stays the same. */\n  loading?: boolean;\n};\n\n/** One button for every type. An icon-only button (size=\"icon\") needs an aria-label. */\nexport function Button({\n  variant = \"primary\",\n  size = \"md\",\n  loading = false,\n  type = \"button\",\n  className,\n  onClick,\n  children,\n  ...props\n}: ButtonProps) {\n  return (\n    <button\n      {...props}\n      type={type}\n      // aria-disabled instead of disabled, so the button keeps focus while it works.\n      aria-disabled={loading || props[\"aria-disabled\"]}\n      aria-busy={loading || undefined}\n      onClick={(e) => {\n        if (loading) {\n          e.preventDefault();\n          return;\n        }\n        onClick?.(e);\n      }}\n      className={buttonClass({ variant, size, interactive: !loading, className })}\n    >\n      <span\n        className={cn(\n          \"inline-flex items-center gap-[inherit] transition-opacity duration-150 ease-fluid\",\n          loading && \"opacity-0\",\n        )}\n      >\n        {children}\n      </span>\n      {loading && (\n        <span className=\"absolute inset-0 grid place-items-center\" aria-hidden=\"true\">\n          <LoaderCircle className=\"size-4 animate-spin\" strokeWidth={2} />\n        </span>\n      )}\n    </button>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

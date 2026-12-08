@@ -4,6 +4,7 @@ import { buttonClass } from "../components/ui/button-styles";
 import Layout from "../layouts/Layout.astro";
 import DemoFrame from "../components/DemoFrame.astro";
 import CodeBlock from "../components/site/CodeBlock.astro";
+import ButtonDemo from "../components/demos/button-demo.tsx";
 import LoginDemo from "../components/demos/login-demo.tsx";
 import RegisterDemo from "../components/demos/register-demo.tsx";
 import ResetDemo from "../components/demos/reset-demo.tsx";
@@ -30,6 +31,9 @@ import checkbox from "../components/ui/checkbox.tsx?raw";
 import otpField from "../components/ui/otp-field.tsx?raw";
 import stateButton from "../components/ui/state-button.tsx?raw";
 import buttonStyles from "../components/ui/button-styles.ts?raw";
+import button from "../components/ui/button.tsx?raw";
+import buttonDemo from "../components/demos/button-demo.tsx?raw";
+import fakeAction from "../components/demos/use-fake-action.ts?raw";
 import authCard from "../components/blocks/auth-card.tsx?raw";
 import providerIcons from "../components/blocks/provider-icons.tsx?raw";
 import loginCard from "../components/blocks/login-card.tsx?raw";
@@ -154,6 +158,22 @@ const f = {
 				</p>
 
 				<div class="mt-12 flex flex-col gap-20">
+					<DemoFrame
+						id="buttons"
+						registry={["button"]}
+						name="Buttons"
+						description="One component for every type: pick a variant and a size. While loading it keeps its width and ignores clicks."
+						deps={["lucide-react"]}
+						files={[
+							{ path: "ui/button.tsx", code: button },
+							f.buttonStyles,
+							{ path: "demos/button-demo.tsx", code: buttonDemo },
+							{ path: "demos/use-fake-action.ts", code: fakeAction, lang: "ts" },
+						]}
+					>
+						<ButtonDemo client:load />
+					</DemoFrame>
+
 					<DemoFrame
 						id="sign-in"
 						registry={["login-card"]}
