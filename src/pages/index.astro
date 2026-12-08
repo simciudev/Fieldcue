@@ -16,7 +16,7 @@ import Footer from "../components/site/Footer.astro";
 import Logo from "../components/site/Logo.astro";
 import { SITE, registryItem } from "../site";
 import GitHubStars from "../components/site/GitHubStars.astro";
-import CopyIcons from "../components/site/CopyIcons.astro";
+import CopyLabel from "../components/site/CopyLabel.astro";
 import AgentPromptActions from "../components/site/AgentPromptActions.astro";
 import AgentPromptDialog from "../components/site/AgentPromptDialog.astro";
 import "../styles/global.css";
@@ -69,35 +69,23 @@ const f = {
 			<div class="-mr-3 flex items-center text-[14px]">
 				<a
 					href="#components"
-					class="rounded-full px-3 py-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground"
+					class="rounded-full px-2 sm:px-3 py-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground"
 				>
 					Components
 				</a>
 				<a
 					href="#setup"
-					class="rounded-full px-3 py-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground"
+					class="max-[359px]:hidden rounded-full px-2 sm:px-3 py-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground"
 				>
 					Setup
 				</a>
-				{SITE.github && (
-					<a
-						href={SITE.github}
-						class="rounded-full px-3 py-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground"
-					>
-						GitHub
-					</a>
-				)}
+				{SITE.github && <GitHubStars />}
 			</div>
 		</nav>
 
 		<main>
 			<header class="grid items-center gap-16 pt-20 pb-24 sm:pt-28 sm:pb-32 lg:grid-cols-[minmax(0,1fr)_304px] lg:gap-20 lg:pt-24">
 				<div>
-					{SITE.github && (
-						<div data-enter class="mb-6">
-							<GitHubStars />
-						</div>
-					)}
 					<h1
 						data-enter
 						class="max-w-[40rem] text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.05] font-medium tracking-[-0.035em] text-balance"
@@ -109,7 +97,7 @@ const f = {
 						style="--enter-delay: 70ms"
 						class="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-muted-foreground text-pretty"
 					>
-						Animated form components for React. Sign-in, sign-up,
+						Sign-in, sign-up,
 						verification and more. Copy, customize and ship.
 					</p>
 					<div
@@ -137,8 +125,7 @@ const f = {
 							data-copy
 							data-copy-from="agent-prompt"
 						>
-							<CopyIcons />
-							Copy agent.md
+							<CopyLabel label="Copy agent.md" />
 						</button>
 					</div>
 				</div>
@@ -402,9 +389,7 @@ const f = {
 								and wires it in.
 							</p>
 						</div>
-						<AgentPromptActions>
-							<CopyIcons />
-						</AgentPromptActions>
+						<AgentPromptActions />
 					</div>
 
 					<details class="manual border-y border-border">
@@ -416,6 +401,7 @@ const f = {
 								aria-hidden="true"
 							/>
 						</summary>
+						<div data-manual-body>
 						<div class="grid gap-12 pt-4 pb-10">
 							<div class="grid gap-4">
 								<p class="max-w-[34rem] text-[14px] leading-relaxed text-muted-foreground text-pretty">
@@ -495,6 +481,7 @@ const f = {
 								</div>
 							</div>
 						</div>
+						</div>
 					</details>
 				</div>
 			</section>
@@ -504,3 +491,46 @@ const f = {
 	</div>
 	<AgentPromptDialog />
 </Layout>
+
+<script>
+	// Manual setup disclosure: height and fade for pointer clicks, instant from the keyboard.
+	const details = document.querySelector<HTMLDetailsElement>("details.manual");
+	const body = details?.querySelector<HTMLElement>("[data-manual-body]");
+
+	details?.querySelector("summary")?.addEventListener("click", (e) => {
+		if (!body) return;
+		const closing = details.open && !details.hasAttribute("data-closing");
+		// Read before cancelling, so a second click turns around from where it is.
+		const height = details.open ? body.getBoundingClientRect().height : 0;
+		const opacity = details.open ? Number(getComputedStyle(body).opacity) : 0;
+		body.getAnimations().forEach((a) => a.cancel());
+		details.removeAttribute("data-closing");
+		if (e.detail === 0) return;
+
+		e.preventDefault();
+		details.open = true;
+		details.toggleAttribute("data-closing", closing);
+		const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		// The content is much taller than the screen: only animate the part you can see,
+		// otherwise most of the movement happens off screen in the first few frames.
+		const visible = Math.max(0, innerHeight - body.getBoundingClientRect().top);
+		const full = Math.min(body.offsetHeight, visible);
+		const from = { height: `${Math.min(height, visible)}px`, opacity };
+		const to = { height: `${closing ? 0 : full}px`, opacity: closing ? 0 : 1 };
+		const animation = body.animate(
+			reduce ? [{ opacity }, { opacity: to.opacity }] : [from, to],
+			{
+				duration: closing ? 220 : 280,
+				easing: "cubic-bezier(0.32, 0.72, 0, 1)",
+				// Hold the closed frame until the details element is really closed.
+				fill: closing ? "forwards" : "none",
+			},
+		);
+		animation.onfinish = () => {
+			if (!closing) return;
+			details.open = false;
+			details.removeAttribute("data-closing");
+			animation.cancel();
+		};
+	});
+</script>

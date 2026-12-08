@@ -1,7 +1,6 @@
 ---
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import AgentPromptActions from './AgentPromptActions.astro';
-import CopyIcons from './CopyIcons.astro';
 import { SITE } from '../../site';
 
 const year = new Date().getFullYear();
@@ -52,9 +51,7 @@ import Logo from './Logo.astro';
 			</p>
 		</div>
 		<div class="lg:justify-self-end">
-			<AgentPromptActions>
-				<CopyIcons />
-			</AgentPromptActions>
+			<AgentPromptActions />
 		</div>
 	</div>
 

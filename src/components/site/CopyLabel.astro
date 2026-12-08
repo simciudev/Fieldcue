@@ -1,0 +1,13 @@
+---
+import { Check, Copy } from "lucide-react";
+
+interface Props {
+	label: string;
+}
+const { label } = Astro.props;
+---
+
+<span class="copy-label">
+	<span data-label="idle"><Copy className="size-3.5" strokeWidth={1.75} aria-hidden="true" />{label}</span>
+	<span data-label="done"><Check className="size-3.5" strokeWidth={2.25} aria-hidden="true" />Copied</span>
+</span>

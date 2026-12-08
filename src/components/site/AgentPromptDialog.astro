@@ -1,12 +1,12 @@
 ---
 import { X } from "lucide-react";
-import CopyIcons from "./CopyIcons.astro";
+import CopyLabel from "./CopyLabel.astro";
 import { buttonClass } from "../ui/button-styles";
 import { AGENT_SETUP_PROMPT } from "../../prompts";
 ---
 
 <dialog id="agent-dialog" class="prompt-dialog" aria-labelledby="agent-dialog-title">
-	<div class="flex max-h-[inherit] flex-col">
+	<div class="flex min-h-0 flex-col">
 		<div class="flex items-center justify-between gap-3 border-b border-border py-2 pr-2 pl-5">
 			<h2 id="agent-dialog-title" class="font-mono text-[13px]">agent.md</h2>
 			<form method="dialog">
@@ -21,8 +21,7 @@ import { AGENT_SETUP_PROMPT } from "../../prompts";
 			class="min-h-0 flex-1 overflow-auto overscroll-contain px-5 py-4 font-mono text-[12.5px] leading-[1.65] break-words whitespace-pre-wrap">{AGENT_SETUP_PROMPT}</pre>
 		<div class="flex justify-end border-t border-border p-3">
 			<button type="button" class={buttonClass()} data-copy data-copy-from="agent-prompt">
-				<CopyIcons />
-				Copy agent.md
+				<CopyLabel label="Copy agent.md" />
 			</button>
 		</div>
 	</div>

@@ -194,7 +194,7 @@
   .js [data-reveal][data-visible] { transition: opacity 300ms ease; }
 }
 
-/* GitHub badge in the hero. */
+/* GitHub badge in the navbar. */
 .stars {
   display: inline-flex;
   align-items: center;
@@ -209,17 +209,21 @@
 }
 .stars:active { transform: scale(0.97); }
 .stars-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding-left: 8px;
   border-left: 1px solid var(--border);
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
 }
 .stars-count[hidden] { display: none; }
+.stars-count[hidden] { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .stars:hover { background: var(--muted); }
 }
 
-/* Manual setup disclosure. Opens instantly; only the chevron turns. */
+/* Manual setup disclosure. The script on the page animates the body. */
 .manual summary {
   display: flex;
   align-items: center;
@@ -233,7 +237,8 @@
 }
 .manual summary::-webkit-details-marker { display: none; }
 .manual summary svg { transition: rotate 200ms var(--ease-out); }
-.manual[open] summary svg { rotate: 180deg; }
+.manual[open]:not([data-closing]) summary svg { rotate: 180deg; }
+.manual [data-manual-body] { overflow: hidden; }
 
 /* Agent prompt modal. */
 .prompt-dialog {
@@ -247,6 +252,8 @@
   background: var(--surface);
   color: var(--foreground);
   box-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.3);
+  /* Only the prompt scrolls; dialogs get overflow: auto from the browser. */
+  overflow: hidden;
   opacity: 0;
   scale: 0.96;
   transition:
@@ -256,6 +263,8 @@
     display 150ms allow-discrete;
 }
 .prompt-dialog[open] {
+  display: flex;
+  flex-direction: column;
   opacity: 1;
   scale: 1;
   transition-duration: 220ms;
@@ -317,10 +326,6 @@ html:has(dialog[open]) { overflow: hidden; }
   width: 16px;
   height: 16px;
 }
-.copy-pill .copy-icons {
-  width: 14px;
-  height: 14px;
-}
 .copy-icons svg {
   position: absolute;
   width: 100%;
@@ -335,6 +340,33 @@ html:has(dialog[open]) { overflow: hidden; }
 [data-copy][data-copied] [data-icon="check"] { opacity: 1; scale: 1; filter: none; color: var(--positive); }
 @media (prefers-reduced-motion: reduce) {
   .copy-icons svg { transition: opacity 150ms ease; scale: 1 !important; filter: none !important; }
+}
+
+/* Text buttons also say "Copied", with the same label slide as StateButton.
+   Icon and text move together; both states share one cell, so the width never jumps. */
+.copy-label {
+  display: grid;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.copy-label > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    opacity 200ms var(--ease-out),
+    translate 200ms var(--ease-out),
+    visibility 200ms;
+}
+.copy-label [data-label="done"],
+[data-copied] .copy-label [data-label="idle"] { opacity: 0; visibility: hidden; }
+.copy-label [data-label="done"] { translate: 0 8px; }
+[data-copied] .copy-label [data-label="idle"] { translate: 0 -8px; }
+[data-copied] .copy-label [data-label="done"] { opacity: 1; visibility: visible; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .copy-label > span { translate: none !important; }
 }
 
 /* Shiki: light colors inline, dark through --shiki-dark. */

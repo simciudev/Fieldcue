@@ -1,5 +1,6 @@
 ---
 import CopyIcons from "./CopyIcons.astro";
+import CopyLabel from "./CopyLabel.astro";
 
 interface Props {
   label?: string;
@@ -20,6 +21,5 @@ const { label = "Copy code", caption, text, class: className } = Astro.props;
   aria-label={label}
   title={text ? label : undefined}
 >
-  <CopyIcons />
-  {caption && <span>{caption}</span>}
+  {caption ? <CopyLabel label={caption} /> : <CopyIcons />}
 </button>

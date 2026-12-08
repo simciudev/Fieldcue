@@ -1,4 +1,5 @@
 ---
+import { Star } from "lucide-react";
 import { GitHubIcon } from "../blocks/provider-icons";
 import { SITE } from "../../site";
 
@@ -14,10 +15,11 @@ try {
 const format = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 ---
 
-<a href={SITE.github} class="stars" target="_blank" rel="noreferrer" data-stars={api}>
+<a href={SITE.github} class="stars mr-3 ml-1 sm:ml-2" target="_blank" rel="noreferrer" data-stars={api}>
 	<GitHubIcon width={14} height={14} />
-	Star on GitHub
+	<span class="max-sm:sr-only">Source code</span>
 	<span class="stars-count" hidden={stars === undefined}>
+		<Star className="size-3" strokeWidth={1.75} aria-hidden="true" />
 		<span data-stars-count>{stars === undefined ? "" : format.format(stars)}</span>
 		<span class="sr-only">stars</span>
 	</span>
